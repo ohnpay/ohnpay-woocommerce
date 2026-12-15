@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "7.4"
+          coverage: none
+      - name: Syntax on the oldest PHP
+        run: find ohnpay-for-woocommerce.php uninstall.php src -name '*.php' -print0 | xargs -0 -n1 php -l
+      # ohnpay-php is private for now, so this step fails until it is public or a token is added.
+      - run: composer update --no-interaction --no-progress
+      - run: composer analyse
+      - name: Start WordPress and WooCommerce
+        run: dev/setup.sh
+      - name: Tests
+        run: dev/test.sh

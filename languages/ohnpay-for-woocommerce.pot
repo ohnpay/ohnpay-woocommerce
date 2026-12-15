@@ -1,0 +1,238 @@
+# Copyright (C) 2026 OhnPay
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-15T05:48:52+00:00\n"
+"Project-Id-Version: OhnPay for WooCommerce 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ohnpay-for-woocommerce\n"
+"X-Domain: ohnpay-for-woocommerce\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: ohnpay-for-woocommerce.php:3
+msgid "OhnPay for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: ohnpay-for-woocommerce.php:4
+msgid "https://docs.ohnpay.com"
+msgstr ""
+
+#. Description of the plugin
+#: ohnpay-for-woocommerce.php:5
+msgid "Take bank transfers and other Thai payments, verified by OhnPay. The money goes straight to your own account."
+msgstr ""
+
+#. Author of the plugin
+#: ohnpay-for-woocommerce.php:12
+msgid "OhnPay"
+msgstr ""
+
+#. Author URI of the plugin
+#: ohnpay-for-woocommerce.php:13
+msgid "https://ohnpay.com"
+msgstr ""
+
+#: src/Checkout.php:33
+msgid "We are still updating this order. Please try again in a moment."
+msgstr ""
+
+#: src/Checkout.php:68
+msgid "We received your payment and the shop is checking it. Please do not pay again."
+msgstr ""
+
+#: src/Checkout.php:113
+#: src/OrderHooks.php:117
+msgid "We received your transfer and the shop is checking it. Please do not pay again."
+msgstr ""
+
+#. translators: 1: OhnPay Transaction ID, 2: Live or Sandbox
+#: src/Checkout.php:170
+#, php-format
+msgid "OhnPay payment page opened: %1$s (%2$s)."
+msgstr ""
+
+#. translators: 1: order number, 2: shop name
+#: src/Checkout.php:220
+#, php-format
+msgid "Order #%1$s, %2$s"
+msgstr ""
+
+#: src/Checkout.php:271
+msgid "Your last payment is still being checked. Please wait a moment and try again."
+msgstr ""
+
+#: src/Checkout.php:275
+msgid "This shop cannot take this payment method right now. Please choose another one or contact the shop."
+msgstr ""
+
+#: src/Checkout.php:277
+msgid "We could not open the payment page. You have not been charged. Please try again."
+msgstr ""
+
+#: src/Gateway.php:24
+msgid "Customers pay on OhnPay's page by bank transfer or the other ways you turned on in the OhnPay dashboard. The money goes straight to your own account; OhnPay only verifies it."
+msgstr ""
+
+#: src/Gateway.php:44
+msgid "Enable"
+msgstr ""
+
+#: src/Gateway.php:46
+msgid "Show OhnPay at checkout"
+msgstr ""
+
+#: src/Gateway.php:50
+msgid "Title"
+msgstr ""
+
+#: src/Gateway.php:52
+msgid "What the customer sees at checkout."
+msgstr ""
+
+#: src/Gateway.php:53
+msgid "Bank transfer / PromptPay"
+msgstr ""
+
+#: src/Gateway.php:56
+msgid "Description"
+msgstr ""
+
+#: src/Gateway.php:58
+msgid "Pay on the next page and we confirm your order as soon as the payment is verified."
+msgstr ""
+
+#: src/Gateway.php:61
+msgid "Time to pay (minutes)"
+msgstr ""
+
+#: src/Gateway.php:63
+msgid "Between 5 and 1440. After it ends the order fails, and the customer can start again."
+msgstr ""
+
+#: src/Gateway.php:68
+msgid "Test mode"
+msgstr ""
+
+#: src/Gateway.php:70
+msgid "Use Sandbox: no real money moves"
+msgstr ""
+
+#: src/Gateway.php:74
+msgid "Live keys"
+msgstr ""
+
+#: src/Gateway.php:78
+#: src/Gateway.php:87
+msgid "API key"
+msgstr ""
+
+#: src/Gateway.php:79
+#: src/Gateway.php:88
+msgid "Secret key"
+msgstr ""
+
+#: src/Gateway.php:80
+#: src/Gateway.php:89
+msgid "Webhook secret"
+msgstr ""
+
+#: src/Gateway.php:83
+msgid "Sandbox keys"
+msgstr ""
+
+#: src/Gateway.php:144
+msgid "OhnPay takes Thai baht only. Change the shop's currency to THB to use it."
+msgstr ""
+
+#: src/Gateway.php:146
+msgid "Add the API key and secret key of the mode you use to show OhnPay at checkout."
+msgstr ""
+
+#: src/Gateway.php:148
+msgid "Without the webhook secret, orders are updated a few minutes late instead of at once."
+msgstr ""
+
+#: src/Gateway.php:186
+msgid "Saved. Type a new one to replace it."
+msgstr ""
+
+#. translators: 1: field name, 2: live_ or test_
+#: src/Gateway.php:215
+#, php-format
+msgid "%1$s was not saved: it does not look like a key of this mode (%2$s)."
+msgstr ""
+
+#: src/Gateway.php:242
+msgid "Remove keys"
+msgstr ""
+
+#: src/Gateway.php:244
+msgid "Delete the saved keys of this mode when I save"
+msgstr ""
+
+#: src/Gateway.php:251
+msgid "From the OhnPay dashboard, under API keys. The webhook secret is the one on that same page, not the secret of a webhook endpoint."
+msgstr ""
+
+#. translators: %s: OhnPay Transaction ID
+#: src/OrderHooks.php:74
+#, php-format
+msgid "The OhnPay payment %s could not be cancelled, so the customer may still pay it."
+msgstr ""
+
+#: src/OrderHooks.php:120
+msgid "We have not received your payment yet. If you just paid, refresh this page in a moment."
+msgstr ""
+
+#: src/OrderHooks.php:122
+msgid "Pay for this order"
+msgstr ""
+
+#. translators: %s: OhnPay Transaction ID
+#: src/OrderSync.php:69
+#, php-format
+msgid "OhnPay payment %s does not match this order. Check it in the OhnPay dashboard before you ship."
+msgstr ""
+
+#. translators: %s: OhnPay Transaction ID
+#: src/OrderSync.php:85
+#, php-format
+msgid "The customer transferred a different amount (%s). Approve or reject it in the OhnPay dashboard."
+msgstr ""
+
+#: src/OrderSync.php:93
+msgid "The slip was rejected in OhnPay."
+msgstr ""
+
+#: src/OrderSync.php:98
+msgid "The OhnPay payment expired without a payment."
+msgstr ""
+
+#: src/OrderSync.php:102
+msgid "The OhnPay payment was cancelled."
+msgstr ""
+
+#. translators: 1: amount in baht, 2: OhnPay Transaction ID
+#: src/OrderSync.php:120
+#, php-format
+msgid "OhnPay reports %1$s baht refunded in total for %2$s. Record the refund here too if you have not."
+msgstr ""
+
+#. translators: 1: amount in baht, 2: OhnPay Transaction ID
+#: src/OrderSync.php:150
+#, php-format
+msgid "The customer paid this order again: %1$s baht, OhnPay %2$s. Refund the second payment."
+msgstr ""
+
+#. translators: 1: amount in baht, 2: OhnPay Transaction ID
+#: src/OrderSync.php:164
+#, php-format
+msgid "OhnPay received %1$s baht (%2$s) after this order was cancelled or its total changed. Ship it or refund the customer."
+msgstr ""

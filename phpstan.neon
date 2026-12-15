@@ -1,0 +1,18 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+parameters:
+    level: 7
+    phpVersion: 70400
+    paths:
+        - ohnpay-for-woocommerce.php
+        - src
+    ignoreErrors:
+        # wp-config.php defines it.
+        - '#^Constant DB_NAME not found\.$#'
+        # plugins_url() always answers a URL.
+        -
+            identifier: argument.type
+            path: src/BlocksSupport.php
+    scanFiles:
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-packages-stubs.php
