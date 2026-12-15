@@ -13,7 +13,10 @@ final class Attempt
     /** Not known to exist at OhnPay yet: saved before the request, so a lost answer is not lost money. */
     public const UNSENT = 'UNSENT';
 
-    private const FINAL_STATUSES = ['PAID', 'EXPIRED', 'CANCELLED'];
+    /** The keys changed since, and the ones saved now cannot read it. */
+    public const OUT_OF_REACH = 'OUT_OF_REACH';
+
+    private const FINAL_STATUSES = ['PAID', 'EXPIRED', 'CANCELLED', self::OUT_OF_REACH];
 
     public int $number;
 

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-15T05:48:52+00:00\n"
+"POT-Creation-Date: 2026-12-15T08:41:29+00:00\n"
 "Project-Id-Version: OhnPay for WooCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ohnpay-for-woocommerce\n"
 "X-Domain: ohnpay-for-woocommerce\n"
@@ -47,138 +47,185 @@ msgstr ""
 msgid "We received your payment and the shop is checking it. Please do not pay again."
 msgstr ""
 
-#: src/Checkout.php:113
-#: src/OrderHooks.php:117
+#: src/Checkout.php:118
+#: src/OrderHooks.php:118
 msgid "We received your transfer and the shop is checking it. Please do not pay again."
 msgstr ""
 
 #. translators: 1: OhnPay Transaction ID, 2: Live or Sandbox
-#: src/Checkout.php:170
+#: src/Checkout.php:175
 #, php-format
 msgid "OhnPay payment page opened: %1$s (%2$s)."
 msgstr ""
 
 #. translators: 1: order number, 2: shop name
-#: src/Checkout.php:220
+#: src/Checkout.php:225
 #, php-format
 msgid "Order #%1$s, %2$s"
 msgstr ""
 
-#: src/Checkout.php:271
+#: src/Checkout.php:262
 msgid "Your last payment is still being checked. Please wait a moment and try again."
 msgstr ""
 
-#: src/Checkout.php:275
+#: src/Checkout.php:266
 msgid "This shop cannot take this payment method right now. Please choose another one or contact the shop."
 msgstr ""
 
-#: src/Checkout.php:277
+#: src/Checkout.php:268
 msgid "We could not open the payment page. You have not been charged. Please try again."
 msgstr ""
 
-#: src/Gateway.php:24
+#: src/ConnectionController.php:133
+msgid "Unknown mode."
+msgstr ""
+
+#: src/ConnectionController.php:142
+msgid "You may not change the payment settings of this shop."
+msgstr ""
+
+#: src/Gateway.php:20
 msgid "Customers pay on OhnPay's page by bank transfer or the other ways you turned on in the OhnPay dashboard. The money goes straight to your own account; OhnPay only verifies it."
 msgstr ""
 
-#: src/Gateway.php:44
+#: src/Gateway.php:43
 msgid "Enable"
 msgstr ""
 
-#: src/Gateway.php:46
+#: src/Gateway.php:45
 msgid "Show OhnPay at checkout"
 msgstr ""
 
-#: src/Gateway.php:50
+#: src/Gateway.php:49
 msgid "Title"
 msgstr ""
 
-#: src/Gateway.php:52
+#: src/Gateway.php:51
 msgid "What the customer sees at checkout."
 msgstr ""
 
-#: src/Gateway.php:53
+#: src/Gateway.php:52
 msgid "Bank transfer / PromptPay"
 msgstr ""
 
-#: src/Gateway.php:56
+#: src/Gateway.php:55
 msgid "Description"
 msgstr ""
 
-#: src/Gateway.php:58
+#: src/Gateway.php:57
 msgid "Pay on the next page and we confirm your order as soon as the payment is verified."
 msgstr ""
 
-#: src/Gateway.php:61
+#: src/Gateway.php:60
 msgid "Time to pay (minutes)"
 msgstr ""
 
-#: src/Gateway.php:63
+#: src/Gateway.php:62
 msgid "Between 5 and 1440. After it ends the order fails, and the customer can start again."
 msgstr ""
 
-#: src/Gateway.php:68
+#: src/Gateway.php:67
 msgid "Test mode"
 msgstr ""
 
-#: src/Gateway.php:70
+#: src/Gateway.php:69
 msgid "Use Sandbox: no real money moves"
 msgstr ""
 
-#: src/Gateway.php:74
-msgid "Live keys"
-msgstr ""
-
-#: src/Gateway.php:78
-#: src/Gateway.php:87
-msgid "API key"
-msgstr ""
-
-#: src/Gateway.php:79
-#: src/Gateway.php:88
-msgid "Secret key"
-msgstr ""
-
-#: src/Gateway.php:80
-#: src/Gateway.php:89
-msgid "Webhook secret"
-msgstr ""
-
-#: src/Gateway.php:83
-msgid "Sandbox keys"
-msgstr ""
-
-#: src/Gateway.php:144
+#: src/Gateway.php:138
 msgid "OhnPay takes Thai baht only. Change the shop's currency to THB to use it."
 msgstr ""
 
+#. translators: %s: Live or Sandbox
+#: src/Gateway.php:142
+#, php-format
+msgid "OhnPay does not show at checkout: \"Test mode\" below sets it to %s, which is not connected."
+msgstr ""
+
 #: src/Gateway.php:146
-msgid "Add the API key and secret key of the mode you use to show OhnPay at checkout."
+msgid "OhnPay does not show at checkout yet. Tick \"Show OhnPay at checkout\" below and save."
 msgstr ""
 
-#: src/Gateway.php:148
-msgid "Without the webhook secret, orders are updated a few minutes late instead of at once."
-msgstr ""
-
-#: src/Gateway.php:186
+#: src/Gateway.php:190
 msgid "Saved. Type a new one to replace it."
 msgstr ""
 
+#. translators: %s: Live or Sandbox
+#: src/Gateway.php:197
+#, php-format
+msgid "Set up %s by hand"
+msgstr ""
+
+#: src/Gateway.php:200
+msgid "Only if you cannot use the connect button. Copy the keys from the OhnPay dashboard, under API keys. The webhook secret is the one on that same page, not the secret of a webhook endpoint."
+msgstr ""
+
 #. translators: 1: field name, 2: live_ or test_
-#: src/Gateway.php:215
+#: src/Gateway.php:235
 #, php-format
 msgid "%1$s was not saved: it does not look like a key of this mode (%2$s)."
 msgstr ""
 
-#: src/Gateway.php:242
-msgid "Remove keys"
+#: src/Gateway.php:252
+msgid "API key"
 msgstr ""
 
-#: src/Gateway.php:244
-msgid "Delete the saved keys of this mode when I save"
+#: src/Gateway.php:253
+msgid "Secret key"
 msgstr ""
 
-#: src/Gateway.php:251
-msgid "From the OhnPay dashboard, under API keys. The webhook secret is the one on that same page, not the secret of a webhook endpoint."
+#: src/Gateway.php:254
+msgid "Webhook secret"
+msgstr ""
+
+#. translators: %s: Live or Sandbox
+#: src/Notice.php:52
+#, php-format
+msgid "Connected to OhnPay (%s)."
+msgstr ""
+
+#. translators: %s: Live or Sandbox
+#: src/Notice.php:55
+#, php-format
+msgid "Connected to OhnPay (%s). The key this site used before may still work: revoke it in the OhnPay dashboard if nothing else uses it."
+msgstr ""
+
+#: src/Notice.php:57
+msgid "Not connected: it was not allowed on the OhnPay dashboard. Nothing changed here."
+msgstr ""
+
+#: src/Notice.php:59
+msgid "Not connected: you did not start this connection, or it took longer than 15 minutes. Press Connect again."
+msgstr ""
+
+#: src/Notice.php:61
+msgid "OhnPay connected this site, but WordPress could not save the keys. Check the database, then press Connect again."
+msgstr ""
+
+#. translators: %s: Live or Sandbox
+#: src/Notice.php:64
+#, php-format
+msgid "Disconnected from OhnPay (%s). This site's key no longer works."
+msgstr ""
+
+#: src/Notice.php:66
+msgid "OhnPay did not accept the key, so it was deleted from this site. It was revoked already, or this site's clock is wrong: check in the OhnPay dashboard that this site is no longer connected."
+msgstr ""
+
+#: src/Notice.php:68
+msgid "Not disconnected: OhnPay did not confirm it. The key is still saved here. Try again in a moment, or disconnect this site in the OhnPay dashboard."
+msgstr ""
+
+#: src/Notice.php:70
+msgid "Deleted the copied keys from this site. The site they belong to was not touched."
+msgstr ""
+
+#: src/Notice.php:72
+msgid "Deleted the keys from this site. They still work: revoke the API key in the OhnPay dashboard too."
+msgstr ""
+
+#: src/Notice.php:74
+msgid "Not connected: OhnPay did not confirm it. Press Connect again."
 msgstr ""
 
 #. translators: %s: OhnPay Transaction ID
@@ -187,52 +234,341 @@ msgstr ""
 msgid "The OhnPay payment %s could not be cancelled, so the customer may still pay it."
 msgstr ""
 
-#: src/OrderHooks.php:120
+#: src/OrderHooks.php:121
 msgid "We have not received your payment yet. If you just paid, refresh this page in a moment."
 msgstr ""
 
-#: src/OrderHooks.php:122
+#: src/OrderHooks.php:123
 msgid "Pay for this order"
 msgstr ""
 
 #. translators: %s: OhnPay Transaction ID
-#: src/OrderSync.php:69
+#: src/OrderSync.php:81
+#, php-format
+msgid "The OhnPay payment %s was opened with earlier keys, so this site can no longer follow it. Check in the OhnPay dashboard whether it was paid."
+msgstr ""
+
+#. translators: %s: OhnPay Transaction ID
+#: src/OrderSync.php:105
 #, php-format
 msgid "OhnPay payment %s does not match this order. Check it in the OhnPay dashboard before you ship."
 msgstr ""
 
 #. translators: %s: OhnPay Transaction ID
-#: src/OrderSync.php:85
+#: src/OrderSync.php:121
 #, php-format
 msgid "The customer transferred a different amount (%s). Approve or reject it in the OhnPay dashboard."
 msgstr ""
 
-#: src/OrderSync.php:93
+#: src/OrderSync.php:129
 msgid "The slip was rejected in OhnPay."
 msgstr ""
 
-#: src/OrderSync.php:98
+#: src/OrderSync.php:134
 msgid "The OhnPay payment expired without a payment."
 msgstr ""
 
-#: src/OrderSync.php:102
+#: src/OrderSync.php:138
 msgid "The OhnPay payment was cancelled."
 msgstr ""
 
 #. translators: 1: amount in baht, 2: OhnPay Transaction ID
-#: src/OrderSync.php:120
+#: src/OrderSync.php:156
 #, php-format
 msgid "OhnPay reports %1$s baht refunded in total for %2$s. Record the refund here too if you have not."
 msgstr ""
 
 #. translators: 1: amount in baht, 2: OhnPay Transaction ID
-#: src/OrderSync.php:150
+#: src/OrderSync.php:186
 #, php-format
 msgid "The customer paid this order again: %1$s baht, OhnPay %2$s. Refund the second payment."
 msgstr ""
 
 #. translators: 1: amount in baht, 2: OhnPay Transaction ID
-#: src/OrderSync.php:164
+#: src/OrderSync.php:200
 #, php-format
 msgid "OhnPay received %1$s baht (%2$s) after this order was cancelled or its total changed. Ship it or refund the customer."
+msgstr ""
+
+#: src/Plugin.php:73
+msgid "Settings"
+msgstr ""
+
+#: src/Site.php:64
+msgid "OhnPay connects sites with a domain name. This one is opened by its IP address."
+msgstr ""
+
+#: src/Site.php:70
+msgid "OhnPay connects sites that open with https://. Set up a certificate, then change the Site Address in Settings > General."
+msgstr ""
+
+#: src/StatusPanel.php:70
+msgid "In use at checkout"
+msgstr ""
+
+#: src/StatusPanel.php:73
+msgid "Real payments from customers."
+msgstr ""
+
+#: src/StatusPanel.php:74
+msgid "For trying things out. No real money moves."
+msgstr ""
+
+#: src/StatusPanel.php:82
+msgid "Sign in to OhnPay, pick your store and allow this site. There are no keys to copy. The key this site gets can only open, read and cancel its own payments; it cannot refund."
+msgstr ""
+
+#: src/StatusPanel.php:86
+#: src/StatusPanel.php:112
+#: src/StatusPanel.php:158
+msgid "Connection"
+msgstr ""
+
+#: src/StatusPanel.php:88
+msgid "Not connected"
+msgstr ""
+
+#: src/StatusPanel.php:91
+msgid "Connect to OhnPay"
+msgstr ""
+
+#. translators: %s: address of a site, such as shop.example
+#: src/StatusPanel.php:102
+#, php-format
+msgid "The saved keys belong to %s, so this site does not use them and OhnPay is off here. If you moved the shop, connect again, then disconnect the old address in the OhnPay dashboard. If this is a copy for testing, leave it or delete the copied keys."
+msgstr ""
+
+#: src/StatusPanel.php:107
+msgid "Both addresses are on one domain, which can have one connection: connecting here disconnects the other site."
+msgstr ""
+
+#: src/StatusPanel.php:114
+msgid "Connected for another address"
+msgstr ""
+
+#: src/StatusPanel.php:117
+msgid "Connect this site"
+msgstr ""
+
+#: src/StatusPanel.php:120
+msgid "Delete the copied keys"
+msgstr ""
+
+#: src/StatusPanel.php:121
+msgid "Deletes them from this site only. The other site stays connected."
+msgstr ""
+
+#: src/StatusPanel.php:133
+msgid "Connect again"
+msgstr ""
+
+#: src/StatusPanel.php:136
+msgid "Disconnect"
+msgstr ""
+
+#: src/StatusPanel.php:137
+msgid "This site's key stops working at once, and customers can no longer pay with OhnPay here."
+msgstr ""
+
+#: src/StatusPanel.php:140
+msgid "Connect to OhnPay instead"
+msgstr ""
+
+#: src/StatusPanel.php:149
+msgid "Check again"
+msgstr ""
+
+#. translators: %s: date and time
+#: src/StatusPanel.php:160
+#, php-format
+msgid "Checked %s."
+msgstr ""
+
+#: src/StatusPanel.php:164
+msgid "The key was revoked, or this site's clock is more than 5 minutes off. Connect again."
+msgstr ""
+
+#: src/StatusPanel.php:165
+msgid "The key was revoked or typed wrong, or this site's clock is more than 5 minutes off. Connect to OhnPay, or type the keys again below."
+msgstr ""
+
+#: src/StatusPanel.php:167
+msgid "Key refused"
+msgstr ""
+
+#: src/StatusPanel.php:174
+msgid "Cannot check right now"
+msgstr ""
+
+#: src/StatusPanel.php:175
+msgid "OhnPay did not answer. This does not mean the site is disconnected; check again in a moment."
+msgstr ""
+
+#. translators: %s: Live or Sandbox
+#: src/StatusPanel.php:181
+#, php-format
+msgid "This site has its own %s key."
+msgstr ""
+
+#. translators: %s: Live or Sandbox
+#: src/StatusPanel.php:184
+#, php-format
+msgid "Uses the %s keys you typed."
+msgstr ""
+
+#: src/StatusPanel.php:191
+#: src/StatusPanel.php:304
+msgid "Working"
+msgstr ""
+
+#: src/StatusPanel.php:199
+msgid "Taking payments"
+msgstr ""
+
+#: src/StatusPanel.php:207
+msgid "Not known"
+msgstr ""
+
+#: src/StatusPanel.php:208
+msgid "Shown once the connection works."
+msgstr ""
+
+#: src/StatusPanel.php:216
+msgid "Store closed"
+msgstr ""
+
+#: src/StatusPanel.php:217
+msgid "The store is closed in OhnPay, so customers do not see OhnPay at checkout. Open it in the dashboard."
+msgstr ""
+
+#: src/StatusPanel.php:227
+msgid "No way to pay"
+msgstr ""
+
+#: src/StatusPanel.php:228
+msgid "The store has no receiving account or payment provider turned on, so customers do not see OhnPay at checkout. Add one in the dashboard."
+msgstr ""
+
+#: src/StatusPanel.php:232
+msgid "Open"
+msgstr ""
+
+#. translators: 1: list of payment methods, 2: smallest amount, 3: largest amount
+#: src/StatusPanel.php:234
+#, php-format
+msgid "%1$s. From %2$s to %3$s baht per order."
+msgstr ""
+
+#: src/StatusPanel.php:243
+msgid "Webhook"
+msgstr ""
+
+#: src/StatusPanel.php:244
+msgid "Orders are checked with OhnPay every 5 minutes instead."
+msgstr ""
+
+#: src/StatusPanel.php:251
+msgid "Cannot reach this site"
+msgstr ""
+
+#: src/StatusPanel.php:252
+msgid "OhnPay sends webhooks only to a public https address."
+msgstr ""
+
+#: src/StatusPanel.php:260
+msgid "No webhook secret"
+msgstr ""
+
+#: src/StatusPanel.php:261
+msgid "Type the webhook secret below to update them at once."
+msgstr ""
+
+#. translators: %s: date and time
+#: src/StatusPanel.php:267
+#, php-format
+msgid "Last received %s."
+msgstr ""
+
+#. translators: 1: number of requests, 2: date and time
+#: src/StatusPanel.php:273
+#, php-format
+msgid "%1$s request without a valid signature since then, at %2$s."
+msgid_plural "%1$s requests without a valid signature since then, the latest at %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/StatusPanel.php:283
+msgid "If orders are updated late, connect again to renew the webhook secret. Otherwise someone else sent them: they change nothing."
+msgstr ""
+
+#: src/StatusPanel.php:284
+msgid "If orders are updated late, check the webhook secret. Otherwise someone else sent them: they change nothing."
+msgstr ""
+
+#: src/StatusPanel.php:290
+msgid "Signature refused"
+msgstr ""
+
+#: src/StatusPanel.php:291
+msgid "No webhook received yet."
+msgstr ""
+
+#: src/StatusPanel.php:299
+msgid "Not received yet"
+msgstr ""
+
+#: src/StatusPanel.php:300
+msgid "The first one arrives when a customer pays."
+msgstr ""
+
+#. translators: %s: number of orders
+#: src/StatusPanel.php:338
+#, php-format
+msgid "%s order is waiting for its payment. This site will not learn that the customer paid."
+msgid_plural "%s orders are waiting for their payment. This site will not learn that the customers paid."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/StatusPanel.php:357
+msgid "Delete the keys"
+msgstr ""
+
+#: src/StatusPanel.php:358
+msgid "Deletes the keys you typed from this site. They keep working until you revoke the API key in the OhnPay dashboard."
+msgstr ""
+
+#: src/StatusPanel.php:376
+msgid "Open the OhnPay dashboard"
+msgstr ""
+
+#: src/StatusPanel.php:389
+msgid "Bank transfer with a slip"
+msgstr ""
+
+#: src/StatusPanel.php:391
+msgid "PromptPay QR"
+msgstr ""
+
+#: src/StatusPanel.php:393
+msgid "TrueMoney Wallet"
+msgstr ""
+
+#: src/StatusPanel.php:395
+msgid "Card"
+msgstr ""
+
+#: src/StatusPanel.php:397
+msgid "Card instalments"
+msgstr ""
+
+#: src/StatusPanel.php:399
+msgid "E-wallet"
+msgstr ""
+
+#: src/StatusPanel.php:401
+msgid "Mobile banking"
+msgstr ""
+
+#: src/StatusPanel.php:403
+msgid "Buy now, pay later"
 msgstr ""

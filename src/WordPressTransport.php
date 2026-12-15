@@ -28,6 +28,7 @@ final class WordPressTransport implements Transport
         ]);
 
         if (is_wp_error($response)) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Goes to the log, never to a page.
             throw new ConnectionException('Could not reach OhnPay: ' . $response->get_error_message());
         }
 

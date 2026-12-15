@@ -1,0 +1,139 @@
+/* The status panel in the settings page. Colours are those of wp-admin. */
+.ohnpay-panel {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+	gap: 16px;
+	max-width: 1100px;
+	margin: 16px 0 24px;
+}
+
+.ohnpay-mode {
+	display: flex;
+	flex-direction: column;
+	padding: 16px 20px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.ohnpay-mode h3 {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 8px;
+	align-items: center;
+	margin: 0;
+	font-size: 16px;
+}
+
+.ohnpay-mode p {
+	margin: 4px 0 0;
+	color: #50575e;
+}
+
+.ohnpay-badge {
+	padding: 2px 8px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #0a4b78;
+	background: #f0f6fc;
+	border-radius: 10px;
+}
+
+.ohnpay-status {
+	width: 100%;
+	margin: 12px 0;
+	border-collapse: collapse;
+}
+
+.ohnpay-status th,
+.ohnpay-status td {
+	padding: 10px 0;
+	text-align: left;
+	vertical-align: top;
+	border-top: 1px solid #f0f0f1;
+}
+
+.ohnpay-status th {
+	width: 130px;
+	padding-right: 12px;
+	font-weight: 400;
+}
+
+.ohnpay-state {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+	color: #50575e;
+}
+
+.is-good .ohnpay-state {
+	color: #007017;
+}
+
+.is-bad .ohnpay-state {
+	color: #b32d2e;
+}
+
+.ohnpay-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: flex-start;
+	margin-top: auto;
+}
+
+.ohnpay-disconnect summary {
+	padding: 6px 0;
+	color: #b32d2e;
+	cursor: pointer;
+}
+
+.ohnpay-disconnect[open] {
+	flex-basis: 100%;
+	order: 1;
+}
+
+.ohnpay-disconnect .button {
+	margin-top: 12px;
+}
+
+.ohnpay-mode .ohnpay-warning {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+.ohnpay-danger.button {
+	color: #b32d2e;
+	border-color: #b32d2e;
+}
+
+.ohnpay-manual {
+	margin: 16px 0;
+}
+
+.ohnpay-manual summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+@media screen and (max-width: 782px) {
+	.ohnpay-mode {
+		padding: 16px;
+	}
+
+	.ohnpay-status th,
+	.ohnpay-status td {
+		display: block;
+		width: auto;
+		padding: 10px 0 0;
+	}
+
+	.ohnpay-status td {
+		padding: 2px 0 10px;
+		border-top: 0;
+	}
+
+	.ohnpay-disconnect summary {
+		padding: 10px 0;
+	}
+}

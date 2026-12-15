@@ -50,6 +50,7 @@ final class Plugin
 
     public static function loadTranslations(): void
     {
+        // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- The Thai text ships with the plugin.
         load_plugin_textdomain('ohnpay-for-woocommerce', false, dirname(plugin_basename(self::$file)) . '/languages');
     }
 
@@ -68,6 +69,14 @@ final class Plugin
             $registry->register(new BlocksSupport());
         });
 
+        add_filter('plugin_action_links_' . plugin_basename(self::$file), static function (array $links): array {
+            $link = '<a href="' . esc_url(Settings::url()) . '">' . esc_html__('Settings', 'ohnpay-for-woocommerce') . '</a>';
+
+            return ['settings' => $link] + $links;
+        });
+
+        ConnectionController::register();
+        StatusPanel::register();
         WebhookController::register();
         SyncScheduler::register();
         OrderHooks::register();

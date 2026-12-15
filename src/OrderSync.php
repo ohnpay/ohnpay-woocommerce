@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace OhnPay\WooCommerce;
 
+use OhnPay\Client;
+use OhnPay\Exception\ApiException;
+
 /**
  * Brings a WooCommerce order in line with what OhnPay says. The status always
  * comes from reading the OhnPay Order with the store's key, never from a webhook
@@ -41,12 +44,45 @@ final class OrderSync
                 }
 
                 $client = $quick ? Api::quickClient($attempt->mode) : Api::client($attempt->mode);
-                self::apply($order, $attempts, $attempt, $client->orders->retrieve((string) $attempt->transactionId));
+                $remote = self::read($order, $attempt, $client);
+                if ($remote !== null) {
+                    self::apply($order, $attempts, $attempt, $remote);
+                }
                 $attempts->save();
             }
 
             return $attempts;
         });
+    }
+
+    /**
+     * The OhnPay Order of an attempt, or null when the key saved now cannot see it:
+     * the site connected to another store since, or with the button instead of keys
+     * typed by hand. The attempt is then closed here, with a note for the shop, or
+     * the customer could never pay again. The caller saves the attempts.
+     *
+     * @return array<string, mixed>|null
+     *
+     * @throws \OhnPay\Exception\OhnPayException when OhnPay could not be read.
+     */
+    public static function read(\WC_Order $order, Attempt $attempt, Client $client): ?array
+    {
+        try {
+            return $client->orders->retrieve((string) $attempt->transactionId);
+        } catch (ApiException $error) {
+            if ($error->getErrorCode() !== 'ORDER_NOT_FOUND') {
+                throw $error;
+            }
+        }
+
+        $attempt->status = Attempt::OUT_OF_REACH;
+        $order->add_order_note(sprintf(
+            /* translators: %s: OhnPay Transaction ID */
+            __('The OhnPay payment %s was opened with earlier keys, so this site can no longer follow it. Check in the OhnPay dashboard whether it was paid.', 'ohnpay-for-woocommerce'),
+            $attempt->transactionId
+        ));
+
+        return null;
     }
 
     /**
@@ -170,6 +206,7 @@ final class OrderSync
         }
 
         if (!$order->payment_complete($transactionId)) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Goes to the log, never to a page.
             throw new \RuntimeException("WooCommerce could not complete order {$order->get_id()}");
         }
     }

@@ -53,16 +53,6 @@ final class SettingsTest extends ShopTestCase
         self::assertCount(2, $gateway->get_errors());
     }
 
-    public function testForgetsTheKeysOfOneMode(): void
-    {
-        Credentials::set('live', Credentials::API_KEY, 'live_key');
-
-        $this->save(['test_forget' => '1']);
-
-        self::assertFalse(Credentials::canCall('test'));
-        self::assertSame('live_key', Credentials::get('live', Credentials::API_KEY));
-    }
-
     /** @param array<string, string> $fields */
     private function save(array $fields): Gateway
     {

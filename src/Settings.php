@@ -23,6 +23,18 @@ final class Settings
         return self::get('testmode') === 'no' ? self::LIVE : self::TEST;
     }
 
+    /** What OhnPay calls the mode, the same in every language. */
+    public static function label(string $mode): string
+    {
+        return $mode === self::LIVE ? 'Live' : 'Sandbox';
+    }
+
+    /** The gateway's page in WooCommerce > Settings > Payments. */
+    public static function url(): string
+    {
+        return admin_url('admin.php?page=wc-settings&tab=checkout&section=' . Plugin::GATEWAY_ID);
+    }
+
     /** How long a customer has to transfer, in seconds; the API takes 1 minute to 1 day. */
     public static function paymentSeconds(): int
     {

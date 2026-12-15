@@ -29,6 +29,22 @@ final class Attempts
         return new self($order);
     }
 
+    /** How many orders wait for a payment made in this mode, up to 200 recent ones. */
+    public static function countWaiting(string $mode): int
+    {
+        $orders = wc_get_orders([
+            'type' => 'shop_order',
+            'payment_method' => Plugin::GATEWAY_ID,
+            'status' => ['pending', 'on-hold'],
+            'date_created' => '>' . (time() - 30 * DAY_IN_SECONDS),
+            'limit' => 200,
+        ]);
+
+        return count(array_filter(is_array($orders) ? $orders : [], static function (\WC_Order $order) use ($mode): bool {
+            return self::of($order)->hasOpen($mode);
+        }));
+    }
+
     /** @return list<Attempt> */
     public function all(): array
     {
@@ -67,10 +83,11 @@ final class Attempts
         return $attempt;
     }
 
-    public function hasOpen(): bool
+    /** @param string|null $mode Only payments of this mode. */
+    public function hasOpen(?string $mode = null): bool
     {
         foreach ($this->attempts as $attempt) {
-            if ($attempt->isOpen()) {
+            if ($attempt->isOpen() && ($mode === null || $attempt->mode === $mode)) {
                 return true;
             }
         }

@@ -29,10 +29,12 @@ abstract class ShopTestCase extends TestCase
             'payment_minutes' => '15',
         ]);
         Credentials::forget('live');
-        Credentials::set('test', Credentials::API_KEY, 'test_key');
-        Credentials::set('test', Credentials::SECRET_KEY, 'secret');
-        Credentials::set('test', Credentials::WEBHOOK_SECRET, self::WEBHOOK_SECRET);
-        delete_transient('ohnpay_pay_options_test');
+        Credentials::forget('test');
+        Credentials::paste('test', [
+            Credentials::API_KEY => 'test_key',
+            Credentials::SECRET_KEY => 'secret',
+            Credentials::WEBHOOK_SECRET => self::WEBHOOK_SECRET,
+        ]);
 
         $this->ohnpay = new FakeOhnPay();
         $this->http = [$this->ohnpay, 'answer'];

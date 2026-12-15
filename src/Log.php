@@ -22,11 +22,19 @@ final class Log
             );
         }
 
-        wc_get_logger()->error("{$what}: {$reason}", ['source' => 'ohnpay']);
+        self::write('error', "{$what}: {$reason}");
     }
 
     public static function warning(string $message): void
     {
-        wc_get_logger()->warning($message, ['source' => 'ohnpay']);
+        self::write('warning', $message);
+    }
+
+    /** Deleting the plugin may run without WooCommerce. */
+    private static function write(string $level, string $message): void
+    {
+        if (function_exists('wc_get_logger')) {
+            wc_get_logger()->log($level, $message, ['source' => 'ohnpay']);
+        }
     }
 }

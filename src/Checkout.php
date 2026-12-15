@@ -30,12 +30,12 @@ final class Checkout
             });
         } catch (OrderBusyException $error) {
             throw new PaymentException(
-                __('We are still updating this order. Please try again in a moment.', 'ohnpay-for-woocommerce')
+                esc_html__('We are still updating this order. Please try again in a moment.', 'ohnpay-for-woocommerce')
             );
         } catch (OhnPayException $error) {
             Log::failure("Could not start a payment for order {$orderId}", $error);
 
-            throw new PaymentException(self::messageFor($error));
+            throw new PaymentException(esc_html(self::messageFor($error)));
         }
 
         SyncScheduler::watch($orderId);
@@ -65,7 +65,7 @@ final class Checkout
         foreach ($attempts->all() as $attempt) {
             if ($attempt->status === 'PAID') {
                 throw new PaymentException(
-                    __('We received your payment and the shop is checking it. Please do not pay again.', 'ohnpay-for-woocommerce')
+                    esc_html__('We received your payment and the shop is checking it. Please do not pay again.', 'ohnpay-for-woocommerce')
                 );
             }
         }
@@ -92,7 +92,12 @@ final class Checkout
         }
 
         $client = Api::client($mode);
-        $remote = $client->orders->retrieve((string) $attempt->transactionId);
+        $remote = OrderSync::read($order, $attempt, $client);
+        if ($remote === null) {
+            $attempts->save();
+
+            return null;
+        }
 
         // Ended: a new attempt follows at once, so the order does not pass through "failed".
         if (in_array($remote['status'], ['EXPIRED', 'CANCELLED'], true)) {
@@ -110,7 +115,7 @@ final class Checkout
                 return $order->get_checkout_order_received_url();
             case 'REVIEW':
                 throw new PaymentException(
-                    __('We received your transfer and the shop is checking it. Please do not pay again.', 'ohnpay-for-woocommerce')
+                    esc_html__('We received your transfer and the shop is checking it. Please do not pay again.', 'ohnpay-for-woocommerce')
                 );
             case 'VERIFYING':
                 return (string) $attempt->paymentUrl;
@@ -133,7 +138,7 @@ final class Checkout
     private static function create(\WC_Order $order, Attempts $attempts, string $mode, string $amount): string
     {
         $client = Api::client($mode);
-        $params = self::params($order, $amount, $client->payOptions->list());
+        $params = self::params($order, $mode, $amount, $client->payOptions->list());
 
         $attempt = $attempts->latest();
         // An attempt whose answer never came is sent again under the same `orderId`.
@@ -169,7 +174,7 @@ final class Checkout
             /* translators: 1: OhnPay Transaction ID, 2: Live or Sandbox */
             __('OhnPay payment page opened: %1$s (%2$s).', 'ohnpay-for-woocommerce'),
             $attempt->transactionId,
-            $mode === Settings::LIVE ? 'Live' : 'Sandbox'
+            Settings::label($mode)
         ));
 
         return (string) $attempt->paymentUrl;
@@ -180,7 +185,7 @@ final class Checkout
      *
      * @return array<string, mixed>
      */
-    private static function params(\WC_Order $order, string $amount, array $payOptions): array
+    private static function params(\WC_Order $order, string $mode, string $amount, array $payOptions): array
     {
         $params = [
             'amount' => $amount,
@@ -192,15 +197,15 @@ final class Checkout
             'paymentMethods' => array_column($payOptions['payOptions'] ?? [], 'option'),
         ];
 
-        // OhnPay takes https only, and its webhook needs a public domain name. A local
-        // shop does without both: the scheduled check reads the status instead.
-        $returnUrl = $order->get_checkout_order_received_url();
-        if (wp_parse_url($returnUrl, PHP_URL_SCHEME) === 'https') {
+        // OhnPay takes https only, and a connected site's key only its own origin. A
+        // local shop does without both: the scheduled check reads the status instead.
+        $returnUrl = Site::asciiUrl($order->get_checkout_order_received_url());
+        if (wp_parse_url($returnUrl, PHP_URL_SCHEME) === 'https' && Credentials::allowsUrl($mode, $returnUrl)) {
             $params['redirectUrl'] = $returnUrl;
         }
 
-        $webhookUrl = WebhookController::url(Settings::mode());
-        if (self::canReceiveWebhooks($webhookUrl)) {
+        $webhookUrl = WebhookController::url($mode);
+        if ($webhookUrl !== null) {
             $params['webhookUrl'] = $webhookUrl;
         }
 
@@ -240,20 +245,6 @@ final class Checkout
             'email' => is_email($order->get_billing_email()) ? $order->get_billing_email() : '',
             'phone' => preg_match('/^0\d{8,9}$/D', $phone) === 1 ? $phone : '',
         ]);
-    }
-
-    /** OhnPay refuses an Order whose webhook goes to an address, a local name or another port. */
-    private static function canReceiveWebhooks(string $url): bool
-    {
-        $parts = wp_parse_url($url);
-        $host = is_array($parts) ? (string) ($parts['host'] ?? '') : '';
-
-        return ($parts['scheme'] ?? '') === 'https'
-            && !isset($parts['port'])
-            && strpos($host, '.') !== false
-            && strpos($host, '[') === false
-            && preg_match('/\.localhost$/i', $host) !== 1
-            && filter_var($host, FILTER_VALIDATE_IP) === false;
     }
 
     /** The order's total as OhnPay writes amounts: `1500.00`. */

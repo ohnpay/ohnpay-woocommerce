@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 defined('WP_UNINSTALL_PLUGIN') || exit;
 
-// Orders keep their OhnPay references, which the store may still need for its books.
-delete_option('ohnpay_credentials');
-delete_option('woocommerce_ohnpay_settings');
+if (is_readable(__DIR__ . '/vendor/autoload.php')) {
+    require_once __DIR__ . '/vendor/autoload.php';
+
+    OhnPay\WooCommerce\Uninstaller::run();
+}

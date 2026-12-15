@@ -25,3 +25,5 @@ jobs:
         run: dev/setup.sh
       - name: Tests
         run: dev/test.sh
+      - name: Build the zip
+        run: dev/build.sh

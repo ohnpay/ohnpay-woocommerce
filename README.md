@@ -4,7 +4,38 @@ Take bank transfers and other Thai payments in WooCommerce. The money goes strai
 
 Needs WordPress 6.4, WooCommerce 8.2 and PHP 7.4 or later, and a shop in Thai baht. Works with the Checkout block, the classic checkout and both order storages (HPOS and posts).
 
-**Not ready to install on a shop yet.** There is no zip to install: the connect button, the status panel and the packaging are the next step.
+## Connect a shop
+
+1. Build the zip (below) and upload it in Plugins > Add New > Upload Plugin.
+2. Open WooCommerce > Settings > Payments > OhnPay and press **Connect to OhnPay** under Sandbox or Live.
+3. Sign in on the OhnPay dashboard, pick the store and allow the site. The browser comes back connected.
+4. Tick "Show OhnPay at checkout" and save. New shops start in test mode; turn it off to use Live.
+
+Live and Sandbox are connected apart, each with a key of its own that can only open, read and cancel this site's payments. Live needs `https`; Sandbox also takes `http://localhost`. Where the button cannot be used, "Set up by hand" takes an API key, secret key and webhook secret.
+
+The top of the settings page shows, for each mode:
+
+| Row | Needs fixing when |
+|---|---|
+| Connection | OhnPay refuses the key: it was revoked, or the site's clock is off |
+| Taking payments | The store is closed, or has no way to take money |
+| Webhook | Requests arrived without a valid signature since the last good one |
+
+"Cannot check right now" means OhnPay did not answer, not that the site is disconnected. "Check again" skips the 5-minute cache.
+
+### Disconnect
+
+| What happens | The key on this site |
+|---|---|
+| **Disconnect**, and OhnPay confirms | Deleted, and revoked at OhnPay |
+| OhnPay refuses the key (401) | Deleted; check in the dashboard that the site is gone |
+| OhnPay does not answer, or fails | Kept, so it can be tried again |
+| Keys typed by hand | Deleted here only; revoke the API key in the dashboard |
+| The site is a copy of the shop | Deleted here only; the real shop stays connected |
+
+Deleting the plugin disconnects both modes by the same rules. Deactivating it does not.
+
+A copy or a moved shop does not use the saved keys, as they are kept with the site's address (domain, port and folder). OhnPay stays off there until the site is connected again.
 
 ## How an order follows its payment
 
@@ -29,6 +60,14 @@ On `http` or `localhost` OhnPay cannot call the shop or send the customer back, 
 ohnpay-for-woocommerce.php   # plugin header, starts src/Plugin.php
 src/
 ├── Gateway.php              # the payment method and its settings
+├── StatusPanel.php          # the top of the settings page
+├── ConnectionController.php # its buttons, and the way back from OhnPay
+├── Connection.php           # connect and disconnect
+├── Credentials.php          # the saved keys, for this site only
+├── Site.php                 # the site's origin and address
+├── Notice.php               # what a button came to
+├── WebhookHistory.php       # when webhooks arrived, for the panel
+├── Uninstaller.php          # deleting the plugin
 ├── Checkout.php             # starts a payment, or finds the one still open
 ├── Attempts.php             # the OhnPay Orders made for one WooCommerce order
 ├── OrderSync.php            # every status change of an order
@@ -39,9 +78,9 @@ src/
 └── BlocksSupport.php        # the Checkout block, with assets/blocks.js
 ```
 
-Keys are kept in the option `ohnpay_credentials`, apart from the settings, and are never printed back.
+Keys are kept in the option `ohnpay_credentials`, apart from the settings, and are never printed back or logged.
 
-`ohnpay_order_params` filters what is sent for a new payment. `OHNPAY_BASE_URL` points the plugin at another API server, for development.
+`ohnpay_order_params` filters what is sent for a new payment. For development, `OHNPAY_BASE_URL` and `OHNPAY_DASHBOARD_URL` in `wp-config.php` point the plugin at another API server (with `/v1`) and dashboard.
 
 ## Development
 
@@ -54,4 +93,15 @@ dev/test.sh    # the tests, on that site's WooCommerce and database
 dev/stop.sh    # remove the site
 ```
 
-Strings are English in the code, with Thai in `languages/`. After changing one, update `ohnpay-for-woocommerce-th.po` and rebuild its `.mo` with `msgfmt`.
+### Build the zip
+
+```bash
+composer update ohnpay/ohnpay-php   # the zip gets the SDK that is in vendor/
+dev/build.sh                        # dist/ohnpay-for-woocommerce.zip
+```
+
+The build moves the SDK to the namespace `OhnPay\WooCommerce\Sdk`, so another plugin may bring its own version, and leaves out `dev/`, `tests/` and every development package. The version is in `ohnpay-for-woocommerce.php`, `readme.txt` and `src/Plugin.php`; the build stops when they differ.
+
+Before a release, install the zip on a clean site and run [Plugin Check](https://wordpress.org/plugins/plugin-check/): `wp plugin check ohnpay-for-woocommerce`.
+
+Strings are English in the code, with Thai in `languages/`. After changing one, run `wp i18n make-pot` with `--exclude=vendor,dev,tests,dist`, update `ohnpay-for-woocommerce-th.po` with `msgmerge`, and rebuild its `.mo` with `msgfmt`.

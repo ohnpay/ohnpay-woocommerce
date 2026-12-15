@@ -7,14 +7,10 @@ namespace OhnPay\WooCommerce;
 /** The payment method in WooCommerce's checkout and its settings page. */
 final class Gateway extends \WC_Payment_Gateway
 {
-    /** Settings kept in `Credentials`: mode, name there, API key prefix it must start with. */
-    private const SECRET_FIELDS = [
-        'live_api_key' => [Settings::LIVE, Credentials::API_KEY, 'live_'],
-        'live_secret_key' => [Settings::LIVE, Credentials::SECRET_KEY, ''],
-        'live_webhook_secret' => [Settings::LIVE, Credentials::WEBHOOK_SECRET, ''],
-        'test_api_key' => [Settings::TEST, Credentials::API_KEY, 'test_'],
-        'test_secret_key' => [Settings::TEST, Credentials::SECRET_KEY, ''],
-        'test_webhook_secret' => [Settings::TEST, Credentials::WEBHOOK_SECRET, ''],
+    /** The fields of keys typed by hand, by mode. */
+    private const KEY_FIELDS = [
+        'live_keys' => Settings::LIVE,
+        'test_keys' => Settings::TEST,
     ];
 
     public function __construct()
@@ -40,6 +36,9 @@ final class Gateway extends \WC_Payment_Gateway
     public function init_form_fields(): void
     {
         $this->form_fields = [
+            'status' => [
+                'type' => 'ohnpay_status',
+            ],
             'enabled' => [
                 'title' => __('Enable', 'ohnpay-for-woocommerce'),
                 'type' => 'checkbox',
@@ -70,29 +69,17 @@ final class Gateway extends \WC_Payment_Gateway
                 'label' => __('Use Sandbox: no real money moves', 'ohnpay-for-woocommerce'),
                 'default' => 'yes',
             ],
-            'live' => [
-                'title' => __('Live keys', 'ohnpay-for-woocommerce'),
-                'type' => 'title',
-                'description' => self::keysHelp(),
+            'live_keys' => [
+                'type' => 'ohnpay_keys',
             ],
-            'live_api_key' => $this->secretField(__('API key', 'ohnpay-for-woocommerce')),
-            'live_secret_key' => $this->secretField(__('Secret key', 'ohnpay-for-woocommerce')),
-            'live_webhook_secret' => $this->secretField(__('Webhook secret', 'ohnpay-for-woocommerce')),
-            'live_forget' => $this->forgetField(),
-            'test' => [
-                'title' => __('Sandbox keys', 'ohnpay-for-woocommerce'),
-                'type' => 'title',
-                'description' => self::keysHelp(),
+            'test_keys' => [
+                'type' => 'ohnpay_keys',
             ],
-            'test_api_key' => $this->secretField(__('API key', 'ohnpay-for-woocommerce')),
-            'test_secret_key' => $this->secretField(__('Secret key', 'ohnpay-for-woocommerce')),
-            'test_webhook_secret' => $this->secretField(__('Webhook secret', 'ohnpay-for-woocommerce')),
-            'test_forget' => $this->forgetField(),
         ];
     }
 
     /**
-     * Shown only when a payment can really start: keys for the mode, baht, and an
+     * Shown only when a payment can really start: keys of this site, baht, and an
      * amount the store takes. When OhnPay cannot be asked it stays, because the
      * reason may be over by the time the customer pays.
      */
@@ -103,9 +90,10 @@ final class Gateway extends \WC_Payment_Gateway
             return false;
         }
 
-        $options = Api::payOptions($mode);
+        $check = Api::check($mode);
+        $options = $check['options'];
         if ($options === null) {
-            return true;
+            return !$check['isRefused'];
         }
 
         $total = (float) $this->get_order_total();
@@ -134,6 +122,12 @@ final class Gateway extends \WC_Payment_Gateway
         }
     }
 
+    /** Makes "Enable" in the list of payment methods open the settings until the mode in use has keys. */
+    public function needs_setup(): bool
+    {
+        return !Credentials::canCall(Settings::mode());
+    }
+
     /** Says why the method does not show, instead of leaving the shop to guess. */
     public function admin_options(): void
     {
@@ -143,9 +137,13 @@ final class Gateway extends \WC_Payment_Gateway
         if (get_woocommerce_currency() !== 'THB') {
             $problem = __('OhnPay takes Thai baht only. Change the shop\'s currency to THB to use it.', 'ohnpay-for-woocommerce');
         } elseif (!Credentials::canCall($mode)) {
-            $problem = __('Add the API key and secret key of the mode you use to show OhnPay at checkout.', 'ohnpay-for-woocommerce');
-        } elseif (Credentials::get($mode, Credentials::WEBHOOK_SECRET) === '') {
-            $problem = __('Without the webhook secret, orders are updated a few minutes late instead of at once.', 'ohnpay-for-woocommerce');
+            $problem = sprintf(
+                /* translators: %s: Live or Sandbox */
+                __('OhnPay does not show at checkout: "Test mode" below sets it to %s, which is not connected.', 'ohnpay-for-woocommerce'),
+                Settings::label($mode)
+            );
+        } elseif (!Settings::isEnabled()) {
+            $problem = __('OhnPay does not show at checkout yet. Tick "Show OhnPay at checkout" below and save.', 'ohnpay-for-woocommerce');
         }
 
         if ($problem !== null) {
@@ -159,95 +157,101 @@ final class Gateway extends \WC_Payment_Gateway
     {
         $saved = parent::process_admin_options();
 
-        foreach ([Settings::LIVE, Settings::TEST] as $mode) {
-            if ($this->get_option($mode . '_forget') === 'yes') {
-                Credentials::forget($mode);
-                $this->update_option($mode . '_forget', 'no');
-            }
-            Api::forgetPayOptions($mode);
-        }
+        Api::forgetCheck(Settings::LIVE);
+        Api::forgetCheck(Settings::TEST);
 
         $this->display_errors();
 
         return $saved;
     }
 
-    /**
-     * A key's field: says whether one is saved, and never prints it.
-     *
-     * @param string $key
-     * @param array<string, mixed> $data
-     */
-    public function generate_ohnpay_secret_html($key, $data): string
+    /** The status panel, between the page's heading and its first field. */
+    public function generate_ohnpay_status_html(): string
     {
-        [$mode, $name] = self::SECRET_FIELDS[$key];
-        $fieldKey = $this->get_field_key($key);
-        $isSaved = Credentials::get($mode, $name) !== '';
-        $placeholder = $isSaved ? __('Saved. Type a new one to replace it.', 'ohnpay-for-woocommerce') : '';
-
-        return '<tr valign="top"><th scope="row" class="titledesc"><label for="' . esc_attr($fieldKey) . '">'
-            . esc_html((string) $data['title']) . '</label></th><td class="forminp">'
-            . '<input class="input-text regular-input" type="password" autocomplete="new-password" spellcheck="false" value=""'
-            . ' name="' . esc_attr($fieldKey) . '" id="' . esc_attr($fieldKey) . '" placeholder="' . esc_attr($placeholder) . '">'
-            . '</td></tr>';
+        return '</table>' . Notice::takeHtml() . StatusPanel::html() . '<table class="form-table">';
     }
 
     /**
-     * Keep a typed key in `Credentials`; an empty field keeps the saved one. What
+     * The fields for keys typed by hand, closed unless they are in use. They say
+     * whether a key is saved, and never print it. A connected mode has none.
+     *
+     * @param string $key
+     */
+    public function generate_ohnpay_keys_html($key): string
+    {
+        $mode = self::KEY_FIELDS[$key];
+        if (Credentials::isConnected($mode)) {
+            return '';
+        }
+
+        $rows = '';
+        foreach (self::keyTitles() as $name => $title) {
+            $fieldKey = $this->get_field_key($mode . '_' . $name);
+            $placeholder = Credentials::get($mode, $name) === '' ? '' : __('Saved. Type a new one to replace it.', 'ohnpay-for-woocommerce');
+            $rows .= '<tr valign="top"><th scope="row" class="titledesc"><label for="' . esc_attr($fieldKey) . '">' . esc_html($title) . '</label></th>'
+                . '<td class="forminp"><input class="input-text regular-input" type="password" autocomplete="new-password" spellcheck="false" value=""'
+                . ' name="' . esc_attr($fieldKey) . '" id="' . esc_attr($fieldKey) . '" placeholder="' . esc_attr($placeholder) . '"></td></tr>';
+        }
+
+        /* translators: %s: Live or Sandbox */
+        $summary = sprintf(__('Set up %s by hand', 'ohnpay-for-woocommerce'), Settings::label($mode));
+
+        return '</table><details class="ohnpay-manual"' . (Credentials::has($mode) ? ' open' : '') . '><summary>' . esc_html($summary) . '</summary>'
+            . '<p>' . esc_html__('Only if you cannot use the connect button. Copy the keys from the OhnPay dashboard, under API keys. The webhook secret is the one on that same page, not the secret of a webhook endpoint.', 'ohnpay-for-woocommerce') . '</p>'
+            . '<table class="form-table">' . $rows . '</table></details><table class="form-table">';
+    }
+
+    /**
+     * Keep typed keys in `Credentials`; an empty field keeps the saved one. What
      * is returned goes into the gateway's own settings, so it is always empty.
      *
      * @param string $key
-     * @param string|null $value
      */
-    public function validate_ohnpay_secret_field($key, $value): string
+    public function validate_ohnpay_keys_field($key): string
     {
-        [$mode, $name, $prefix] = self::SECRET_FIELDS[$key];
-        $value = trim((string) wp_unslash($value));
-        if ($value === '') {
+        $mode = self::KEY_FIELDS[$key];
+        if (Credentials::isConnected($mode)) {
             return '';
         }
 
-        $isValid = preg_match('/^[\x21-\x7e]{1,255}$/D', $value) === 1
-            && ($prefix === '' || strpos($value, $prefix) === 0);
-        if (!$isValid) {
+        $posted = $this->get_post_data();
+        $values = [];
+        foreach (self::keyTitles() as $name => $title) {
+            $value = $posted[$this->get_field_key($mode . '_' . $name)] ?? '';
+            $value = is_string($value) ? trim(wp_unslash($value)) : '';
+            if ($value === '') {
+                continue;
+            }
+
+            $isValid = preg_match('/^[\x21-\x7e]{1,255}$/D', $value) === 1
+                && ($name !== Credentials::API_KEY || strpos($value, $mode . '_') === 0);
+            if ($isValid) {
+                $values[$name] = $value;
+                continue;
+            }
+
             $this->add_error(sprintf(
                 /* translators: 1: field name, 2: live_ or test_ */
                 __('%1$s was not saved: it does not look like a key of this mode (%2$s).', 'ohnpay-for-woocommerce'),
-                $this->form_fields[$key]['title'],
-                $mode === Settings::LIVE ? 'live_…' : 'test_…'
+                $title,
+                $mode . '_…'
             ));
-
-            return '';
         }
 
-        Credentials::set($mode, $name, $value);
+        if ($values !== []) {
+            Credentials::paste($mode, $values);
+        }
 
         return '';
     }
 
-    /** @return array<string, string> */
-    private function secretField(string $title): array
+    /** @return array<string, string> Field titles, by name in `Credentials`. */
+    private static function keyTitles(): array
     {
         return [
-            'title' => $title,
-            'type' => 'ohnpay_secret',
-            'default' => '',
+            Credentials::API_KEY => __('API key', 'ohnpay-for-woocommerce'),
+            Credentials::SECRET_KEY => __('Secret key', 'ohnpay-for-woocommerce'),
+            Credentials::WEBHOOK_SECRET => __('Webhook secret', 'ohnpay-for-woocommerce'),
         ];
-    }
-
-    /** @return array<string, string> */
-    private function forgetField(): array
-    {
-        return [
-            'title' => __('Remove keys', 'ohnpay-for-woocommerce'),
-            'type' => 'checkbox',
-            'label' => __('Delete the saved keys of this mode when I save', 'ohnpay-for-woocommerce'),
-            'default' => 'no',
-        ];
-    }
-
-    private static function keysHelp(): string
-    {
-        return __('From the OhnPay dashboard, under API keys. The webhook secret is the one on that same page, not the secret of a webhook endpoint.', 'ohnpay-for-woocommerce');
     }
 }
