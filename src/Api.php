@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace OhnPay\WooCommerce;
 
 use OhnPay\Client;
-use OhnPay\Exception\ApiException;
+use OhnPay\Exception\AuthenticationException;
 use OhnPay\Exception\OhnPayException;
 
 /** Makes SDK clients, and remembers for a few minutes what the store can take. */
 final class Api
 {
-    private const PAY_OPTIONS_SECONDS = 5 * MINUTE_IN_SECONDS;
+    private const ANSWER_SECONDS = 5 * MINUTE_IN_SECONDS;
 
     /** A checkout page must not wait on every view while OhnPay cannot be reached. */
     private const FAILURE_SECONDS = MINUTE_IN_SECONDS;
@@ -47,46 +47,46 @@ final class Api
     }
 
     /**
-     * What the store takes now, for showing the payment method. Null when OhnPay
-     * could not be asked, which is not the same as taking nothing.
+     * What the store takes now, asked at most every few minutes. `options` is null
+     * when OhnPay gave none, which is not the same as taking nothing; `isRefused`
+     * says that it was the key.
      *
-     * @return array<string, mixed>|null
+     * @return array{checkedAt: int, isRefused: bool, options: array<string, mixed>|null}
      */
-    public static function payOptions(string $mode): ?array
+    public static function check(string $mode): array
     {
-        $cached = get_transient(self::payOptionsKey($mode));
-        if (is_array($cached)) {
-            return $cached['options'];
+        /** @var array{checkedAt: int, isRefused: bool, options: array<string, mixed>|null}|false $cached */
+        $cached = get_transient(self::checkKey($mode));
+        if ($cached !== false) {
+            return $cached;
         }
 
+        $options = null;
+        $isRefused = false;
         try {
             $options = self::quickClient($mode)->payOptions->list();
-        } catch (ApiException $error) {
-            // A refused key cannot take a payment; anything else may be over in a minute.
-            $options = $error->getStatus() === 401 ? ['acceptingOrders' => false] : null;
-            Log::failure('Could not read the pay options', $error);
         } catch (OhnPayException $error) {
-            $options = null;
+            $isRefused = $error instanceof AuthenticationException;
             Log::failure('Could not read the pay options', $error);
         }
 
-        $isAnswer = $options !== null && isset($options['limits']);
-        set_transient(
-            self::payOptionsKey($mode),
-            ['options' => $options],
-            $isAnswer ? self::PAY_OPTIONS_SECONDS : self::FAILURE_SECONDS
-        );
+        $check = [
+            'checkedAt' => time(),
+            'isRefused' => $isRefused,
+            'options' => $options,
+        ];
+        set_transient(self::checkKey($mode), $check, $options !== null ? self::ANSWER_SECONDS : self::FAILURE_SECONDS);
 
-        return $options;
+        return $check;
     }
 
-    public static function forgetPayOptions(string $mode): void
+    public static function forgetCheck(string $mode): void
     {
-        delete_transient(self::payOptionsKey($mode));
+        delete_transient(self::checkKey($mode));
     }
 
-    private static function payOptionsKey(string $mode): string
+    private static function checkKey(string $mode): string
     {
-        return 'ohnpay_pay_options_' . $mode;
+        return 'ohnpay_check_' . $mode;
     }
 }

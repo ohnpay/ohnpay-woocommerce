@@ -86,7 +86,7 @@ final class StatusTest extends ShopTestCase
     public function testNoWebhookSecretRefusesEveryWebhook(): void
     {
         [, $transactionId] = $this->payingOrder();
-        Credentials::set('test', Credentials::WEBHOOK_SECRET, '');
+        Credentials::paste('test', [Credentials::WEBHOOK_SECRET => '']);
 
         self::assertSame(400, $this->webhook($transactionId, ['secret' => '']));
     }

@@ -29,28 +29,52 @@ final class WebhookController
         });
     }
 
-    public static function url(string $mode): string
+    /**
+     * Where OhnPay sends a mode's webhooks, or null when it cannot call this site.
+     * It refuses an Order whose webhook goes to an address, a local name, another
+     * port or, with a connected site's key, another origin.
+     */
+    public static function url(string $mode): ?string
     {
-        return rest_url(self::NAMESPACE . '/webhook/' . $mode);
+        $url = Site::asciiUrl(rest_url(self::NAMESPACE . '/webhook/' . $mode));
+        $parts = wp_parse_url($url);
+        $host = is_array($parts) ? (string) ($parts['host'] ?? '') : '';
+
+        $canBeCalled = ($parts['scheme'] ?? '') === 'https'
+            && ($parts['port'] ?? 443) === 443
+            && strpos($host, '.') !== false
+            && strpos($host, '[') === false
+            && preg_match('/\.localhost$/i', $host) !== 1
+            && filter_var($host, FILTER_VALIDATE_IP) === false
+            && Credentials::allowsUrl($mode, $url);
+
+        return $canBeCalled ? $url : null;
     }
 
     public static function receive(\WP_REST_Request $request): \WP_REST_Response
     {
         // Not get_param(): a `mode` in the body would win over the one in the URL.
         $mode = (string) ($request->get_url_params()['mode'] ?? '');
+        $secret = Credentials::get($mode, Credentials::WEBHOOK_SECRET);
 
         try {
             $event = Webhook::verify(
                 $request->get_body(),
                 $request->get_header('x_ohnpay_signature'),
-                Credentials::get($mode, Credentials::WEBHOOK_SECRET),
+                $secret,
                 ['expectedMode' => $mode]
             );
         } catch (SignatureException $error) {
             Log::warning("Refused a {$mode} webhook: {$error->getMessage()}");
+            // Without a secret every request is refused, which says nothing about it.
+            if ($secret !== '') {
+                WebhookHistory::refused($mode);
+            }
 
             return self::answer(400);
         }
+
+        WebhookHistory::received($mode);
 
         $orderId = $event['data']['order']['orderId'] ?? null;
         $wcOrderId = is_string($orderId) ? OrderId::wcOrderId($orderId) : null;

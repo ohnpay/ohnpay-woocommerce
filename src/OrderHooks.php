@@ -87,8 +87,9 @@ final class OrderHooks
 
         $orderId = absint(get_query_var('order-received'));
         $order = wc_get_order($orderId);
-        $key = isset($_GET['key']) ? wc_clean(wp_unslash($_GET['key'])) : '';
-        $isCustomer = $order instanceof \WC_Order && is_string($key) && hash_equals($order->get_order_key(), $key);
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The order's key is the proof, as on WooCommerce's own page.
+        $key = isset($_GET['key']) ? sanitize_text_field(wp_unslash($_GET['key'])) : '';
+        $isCustomer = $order instanceof \WC_Order && hash_equals($order->get_order_key(), $key);
         if (!$isCustomer || !self::isOurs($order) || !Attempts::of($order)->hasOpen()) {
             return;
         }

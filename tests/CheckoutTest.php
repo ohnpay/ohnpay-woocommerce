@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OhnPay\WooCommerce\Tests;
 
+use OhnPay\WooCommerce\Api;
 use OhnPay\WooCommerce\Attempts;
 use OhnPay\WooCommerce\Credentials;
 use OhnPay\WooCommerce\OrderId;
@@ -197,7 +198,7 @@ final class CheckoutTest extends ShopTestCase
         WC()->cart->calculate_totals();
 
         $isShown = function (?callable $change = null) use ($gateway): bool {
-            delete_transient('ohnpay_pay_options_test');
+            Api::forgetCheck('test');
             $before = [$this->ohnpay->payOptions, $this->ohnpay->isDown, $this->ohnpay->refusesKeys];
             if ($change !== null) {
                 $change();
@@ -250,8 +251,10 @@ final class CheckoutTest extends ShopTestCase
     {
         $order = $this->createOrder();
         $this->pay($order);
-        Credentials::set('live', Credentials::API_KEY, 'live_key');
-        Credentials::set('live', Credentials::SECRET_KEY, 'secret');
+        Credentials::paste('live', [
+            Credentials::API_KEY => 'live_key',
+            Credentials::SECRET_KEY => 'secret',
+        ]);
         update_option('woocommerce_ohnpay_settings', ['enabled' => 'yes', 'testmode' => 'no']);
 
         $this->pay($order);

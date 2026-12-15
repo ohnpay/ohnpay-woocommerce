@@ -27,14 +27,17 @@ final class OrderLock
         global $wpdb;
 
         $name = 'ohnpay_' . md5(DB_NAME . $wpdb->prefix . $orderId);
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- WordPress has no function for the database's own locks.
         $locked = $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, %d)', $name, $waitSeconds));
         if ((string) $locked !== '1') {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Goes to the log, never to a page.
             throw new OrderBusyException("Order {$orderId} is being updated");
         }
 
         try {
             return $work(self::readFresh($orderId));
         } finally {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- As above.
             $wpdb->query($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $name));
         }
     }
@@ -47,6 +50,7 @@ final class OrderLock
 
         $order = wc_get_order($orderId);
         if (!$order instanceof \WC_Order) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Goes to the log, never to a page.
             throw new \RuntimeException("Order {$orderId} does not exist");
         }
         $order->read_meta_data(true);
