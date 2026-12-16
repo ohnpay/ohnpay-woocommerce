@@ -3,12 +3,9 @@
   "description": "Take bank transfers and other Thai payments in WooCommerce, verified by OhnPay.",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
-  "repositories": [
-    { "type": "vcs", "url": "https://github.com/ohnpay/ohnpay-php" }
-  ],
   "require": {
     "php": ">=7.4",
-    "ohnpay/ohnpay-php": "dev-main"
+    "ohnpay/ohnpay-php": "^0.1.0"
   },
   "require-dev": {
     "php-stubs/woocommerce-stubs": "^9.0 || ^10.0",
