@@ -36,4 +36,8 @@ until "$wp" core version >/dev/null 2>&1; do sleep 1; done
   --manage_stock=true --stock_quantity=100 --virtual=true
 "$wp" rewrite structure '/%postname%/'
 
+# A new WooCommerce sends the next admin request to its setup wizard, and WP-CLI
+# would end there without a word: the plugin would stay off and nothing would fail.
+"$wp" transient delete _wc_activation_redirect
 "$wp" plugin activate ohnpay-for-woocommerce
+"$wp" plugin is-active ohnpay-for-woocommerce
