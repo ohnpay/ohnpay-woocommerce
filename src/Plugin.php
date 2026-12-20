@@ -80,5 +80,6 @@ final class Plugin
         WebhookController::register();
         SyncScheduler::register();
         OrderHooks::register();
+        PaymentPage::register();
     }
 }

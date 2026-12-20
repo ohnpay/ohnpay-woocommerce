@@ -3,8 +3,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: OhnPay for WooCommerce 0.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ohnpay-for-woocommerce\n"
-"POT-Creation-Date: 2026-12-15T08:41:29+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ohnpay-for-"
+"woocommerce\n"
+"POT-Creation-Date: 2026-12-20T13:59:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -28,8 +29,11 @@ msgstr ""
 
 #. Description of the plugin
 #: ohnpay-for-woocommerce.php:5
-msgid "Take bank transfers and other Thai payments, verified by OhnPay. The money goes straight to your own account."
-msgstr "รับโอนเงินและช่องทางชำระเงินอื่นของไทย ตรวจสอบโดย OhnPay เงินเข้าบัญชีของร้านโดยตรง"
+msgid ""
+"Take bank transfers and other Thai payments, verified by OhnPay. The money "
+"goes straight to your own account."
+msgstr ""
+"รับโอนเงินและช่องทางชำระเงินอื่นของไทย ตรวจสอบโดย OhnPay เงินเข้าบัญชีของร้านโดยตรง"
 
 #. Author of the plugin
 #: ohnpay-for-woocommerce.php:12
@@ -46,11 +50,15 @@ msgid "We are still updating this order. Please try again in a moment."
 msgstr "กำลังอัปเดตคำสั่งซื้อนี้อยู่ ลองอีกครั้งในอีกสักครู่"
 
 #: src/Checkout.php:68
-msgid "We received your payment and the shop is checking it. Please do not pay again."
+msgid ""
+"We received your payment and the shop is checking it. Please do not pay "
+"again."
 msgstr "เราได้รับเงินแล้วและร้านกำลังตรวจสอบ ไม่ต้องจ่ายซ้ำ"
 
 #: src/Checkout.php:118 src/OrderHooks.php:118
-msgid "We received your transfer and the shop is checking it. Please do not pay again."
+msgid ""
+"We received your transfer and the shop is checking it. Please do not pay "
+"again."
 msgstr "เราได้รับการโอนแล้วและร้านกำลังตรวจสอบ ไม่ต้องจ่ายซ้ำ"
 
 #. translators: 1: OhnPay Transaction ID, 2: Live or Sandbox
@@ -66,15 +74,20 @@ msgid "Order #%1$s, %2$s"
 msgstr "คำสั่งซื้อ #%1$s, %2$s"
 
 #: src/Checkout.php:262
-msgid "Your last payment is still being checked. Please wait a moment and try again."
+msgid ""
+"Your last payment is still being checked. Please wait a moment and try again."
 msgstr "การจ่ายครั้งก่อนยังตรวจสอบไม่เสร็จ รอสักครู่แล้วลองใหม่"
 
 #: src/Checkout.php:266
-msgid "This shop cannot take this payment method right now. Please choose another one or contact the shop."
+msgid ""
+"This shop cannot take this payment method right now. Please choose another "
+"one or contact the shop."
 msgstr "ตอนนี้ร้านรับชำระด้วยวิธีนี้ไม่ได้ เลือกวิธีอื่นหรือติดต่อร้าน"
 
 #: src/Checkout.php:268
-msgid "We could not open the payment page. You have not been charged. Please try again."
+msgid ""
+"We could not open the payment page. You have not been charged. Please try "
+"again."
 msgstr "เปิดหน้าชำระเงินไม่ได้ ยังไม่มีการตัดเงิน ลองใหม่อีกครั้ง"
 
 #: src/ConnectionController.php:133
@@ -86,8 +99,13 @@ msgid "You may not change the payment settings of this shop."
 msgstr "คุณไม่มีสิทธิ์เปลี่ยนการตั้งค่าการชำระเงินของร้านนี้"
 
 #: src/Gateway.php:20
-msgid "Customers pay on OhnPay's page by bank transfer or the other ways you turned on in the OhnPay dashboard. The money goes straight to your own account; OhnPay only verifies it."
-msgstr "ลูกค้าจ่ายที่หน้าของ OhnPay ด้วยการโอนหรือช่องทางอื่นที่คุณเปิดไว้ในแดชบอร์ด OhnPay เงินเข้าบัญชีของคุณโดยตรง OhnPay แค่ตรวจสอบให้"
+msgid ""
+"Customers pay on OhnPay's page by bank transfer or the other ways you turned "
+"on in the OhnPay dashboard. The money goes straight to your own account; "
+"OhnPay only verifies it."
+msgstr ""
+"ลูกค้าจ่ายที่หน้าของ OhnPay ด้วยการโอนหรือช่องทางอื่นที่คุณเปิดไว้ในแดชบอร์ด OhnPay "
+"เงินเข้าบัญชีของคุณโดยตรง OhnPay แค่ตรวจสอบให้"
 
 #: src/Gateway.php:43
 msgid "Enable"
@@ -114,68 +132,108 @@ msgid "Description"
 msgstr "คำอธิบาย"
 
 #: src/Gateway.php:57
-msgid "Pay on the next page and we confirm your order as soon as the payment is verified."
+msgid ""
+"Pay on the next page and we confirm your order as soon as the payment is "
+"verified."
 msgstr "จ่ายเงินในหน้าถัดไป ร้านจะยืนยันคำสั่งซื้อทันทีที่ตรวจสอบการชำระเงินแล้ว"
 
 #: src/Gateway.php:60
+msgid "Payment page"
+msgstr "หน้าชำระเงิน"
+
+#: src/Gateway.php:63
+msgid "Redirect: the customer goes to the OhnPay page and comes back"
+msgstr "Redirect: ลูกค้าไปที่หน้า OhnPay แล้วกลับมา"
+
+#: src/Gateway.php:64
+msgid "Modal: it opens over your shop"
+msgstr "Modal: เปิดทับหน้าร้านของคุณ"
+
+#: src/Gateway.php:65
+msgid "Inline: it opens inside your shop's page"
+msgstr "Inline: เปิดอยู่ในหน้าร้านของคุณ"
+
+#: src/Gateway.php:67
+msgid ""
+"Modal and Inline work on a connected site. With keys typed by hand, add this "
+"site to Allowed origins in the OhnPay dashboard first. Where they cannot "
+"open, the customer goes to the OhnPay page."
+msgstr "Modal และ Inline ใช้ได้กับเว็บที่กดเชื่อมต่อแล้ว ถ้ากรอก key เอง ให้เพิ่มเว็บนี้ใน Allowed origins ที่หลังบ้าน OhnPay ก่อน ถ้าเปิดไม่ได้ ลูกค้าจะไปที่หน้า OhnPay แทน"
+
+#: src/Gateway.php:71
 msgid "Time to pay (minutes)"
 msgstr "เวลาให้จ่าย (นาที)"
 
-#: src/Gateway.php:62
-msgid "Between 5 and 1440. After it ends the order fails, and the customer can start again."
+#: src/Gateway.php:73
+msgid ""
+"Between 5 and 1440. After it ends the order fails, and the customer can "
+"start again."
 msgstr "ตั้งได้ 5 ถึง 1440 เมื่อหมดเวลา คำสั่งซื้อจะเป็น \"ล้มเหลว\" และลูกค้าเริ่มจ่ายใหม่ได้"
 
-#: src/Gateway.php:67
+#: src/Gateway.php:78
 msgid "Test mode"
 msgstr "โหมดทดสอบ"
 
-#: src/Gateway.php:69
+#: src/Gateway.php:80
 msgid "Use Sandbox: no real money moves"
 msgstr "ใช้ Sandbox ไม่มีเงินจริง"
 
-#: src/Gateway.php:138
-msgid "OhnPay takes Thai baht only. Change the shop's currency to THB to use it."
+#: src/Gateway.php:158
+msgid ""
+"OhnPay takes Thai baht only. Change the shop's currency to THB to use it."
 msgstr "OhnPay รับเฉพาะเงินบาท เปลี่ยนสกุลเงินของร้านเป็น THB ก่อนใช้งาน"
 
 #. translators: %s: Live or Sandbox
-#: src/Gateway.php:142
+#: src/Gateway.php:162
 #, php-format
-msgid "OhnPay does not show at checkout: \"Test mode\" below sets it to %s, which is not connected."
-msgstr "OhnPay ยังไม่แสดงในหน้าชำระเงิน เพราะ \"โหมดทดสอบ\" ด้านล่างตั้งให้ใช้ %s ซึ่งยังไม่ได้เชื่อมต่อ"
+msgid ""
+"OhnPay does not show at checkout: \"Test mode\" below sets it to %s, which "
+"is not connected."
+msgstr ""
+"OhnPay ยังไม่แสดงในหน้าชำระเงิน เพราะ \"โหมดทดสอบ\" ด้านล่างตั้งให้ใช้ %s "
+"ซึ่งยังไม่ได้เชื่อมต่อ"
 
-#: src/Gateway.php:146
-msgid "OhnPay does not show at checkout yet. Tick \"Show OhnPay at checkout\" below and save."
-msgstr "OhnPay ยังไม่แสดงในหน้าชำระเงิน ติ๊ก \"แสดง OhnPay ในหน้าชำระเงิน\" ด้านล่างแล้วบันทึก"
+#: src/Gateway.php:166
+msgid ""
+"OhnPay does not show at checkout yet. Tick \"Show OhnPay at checkout\" below "
+"and save."
+msgstr ""
+"OhnPay ยังไม่แสดงในหน้าชำระเงิน ติ๊ก \"แสดง OhnPay ในหน้าชำระเงิน\" ด้านล่างแล้วบันทึก"
 
-#: src/Gateway.php:190
+#: src/Gateway.php:210
 msgid "Saved. Type a new one to replace it."
 msgstr "บันทึกไว้แล้ว พิมพ์ค่าใหม่ถ้าต้องการเปลี่ยน"
 
 #. translators: %s: Live or Sandbox
-#: src/Gateway.php:197
+#: src/Gateway.php:217
 #, php-format
 msgid "Set up %s by hand"
 msgstr "ตั้งค่า %s เอง"
 
-#: src/Gateway.php:200
-msgid "Only if you cannot use the connect button. Copy the keys from the OhnPay dashboard, under API keys. The webhook secret is the one on that same page, not the secret of a webhook endpoint."
-msgstr "ใช้เมื่อกดปุ่มเชื่อมต่อไม่ได้เท่านั้น คัดลอก key จากแดชบอร์ด OhnPay หน้า API key ส่วน webhook secret คือค่าในหน้าเดียวกันนั้น ไม่ใช่ secret ของ Webhook endpoint"
+#: src/Gateway.php:220
+msgid ""
+"Only if you cannot use the connect button. Copy the keys from the OhnPay "
+"dashboard, under API keys. The webhook secret is the one on that same page, "
+"not the secret of a webhook endpoint."
+msgstr ""
+"ใช้เมื่อกดปุ่มเชื่อมต่อไม่ได้เท่านั้น คัดลอก key จากแดชบอร์ด OhnPay หน้า API key ส่วน webhook "
+"secret คือค่าในหน้าเดียวกันนั้น ไม่ใช่ secret ของ Webhook endpoint"
 
 #. translators: 1: field name, 2: live_ or test_
-#: src/Gateway.php:235
+#: src/Gateway.php:255
 #, php-format
 msgid "%1$s was not saved: it does not look like a key of this mode (%2$s)."
 msgstr "ไม่ได้บันทึก %1$s เพราะดูไม่ใช่ key ของโหมดนี้ (%2$s)"
 
-#: src/Gateway.php:252
+#: src/Gateway.php:272
 msgid "API key"
 msgstr "API key"
 
-#: src/Gateway.php:253
+#: src/Gateway.php:273
 msgid "Secret key"
 msgstr "Secret key"
 
-#: src/Gateway.php:254
+#: src/Gateway.php:274
 msgid "Webhook secret"
 msgstr "Webhook secret"
 
@@ -188,20 +246,33 @@ msgstr "เชื่อมต่อกับ OhnPay แล้ว (%s)"
 #. translators: %s: Live or Sandbox
 #: src/Notice.php:55
 #, php-format
-msgid "Connected to OhnPay (%s). The key this site used before may still work: revoke it in the OhnPay dashboard if nothing else uses it."
-msgstr "เชื่อมต่อกับ OhnPay แล้ว (%s) key เดิมที่เว็บนี้เคยใช้อาจยังใช้ได้ ถ้าไม่มีที่อื่นใช้แล้ว ให้เพิกถอนในแดชบอร์ด OhnPay"
+msgid ""
+"Connected to OhnPay (%s). The key this site used before may still work: "
+"revoke it in the OhnPay dashboard if nothing else uses it."
+msgstr ""
+"เชื่อมต่อกับ OhnPay แล้ว (%s) key เดิมที่เว็บนี้เคยใช้อาจยังใช้ได้ ถ้าไม่มีที่อื่นใช้แล้ว "
+"ให้เพิกถอนในแดชบอร์ด OhnPay"
 
 #: src/Notice.php:57
-msgid "Not connected: it was not allowed on the OhnPay dashboard. Nothing changed here."
+msgid ""
+"Not connected: it was not allowed on the OhnPay dashboard. Nothing changed "
+"here."
 msgstr "ยังไม่ได้เชื่อมต่อ เพราะไม่ได้กดอนุญาตในแดชบอร์ด OhnPay ที่นี่ไม่มีอะไรเปลี่ยน"
 
 #: src/Notice.php:59
-msgid "Not connected: you did not start this connection, or it took longer than 15 minutes. Press Connect again."
-msgstr "ยังไม่ได้เชื่อมต่อ เพราะคุณไม่ได้เป็นคนเริ่มการเชื่อมต่อนี้ หรือใช้เวลาเกิน 15 นาที กดเชื่อมต่อใหม่อีกครั้ง"
+msgid ""
+"Not connected: you did not start this connection, or it took longer than 15 "
+"minutes. Press Connect again."
+msgstr ""
+"ยังไม่ได้เชื่อมต่อ เพราะคุณไม่ได้เป็นคนเริ่มการเชื่อมต่อนี้ หรือใช้เวลาเกิน 15 นาที "
+"กดเชื่อมต่อใหม่อีกครั้ง"
 
 #: src/Notice.php:61
-msgid "OhnPay connected this site, but WordPress could not save the keys. Check the database, then press Connect again."
-msgstr "OhnPay เชื่อมต่อเว็บนี้แล้ว แต่ WordPress บันทึก key ไม่ได้ ตรวจฐานข้อมูลแล้วกดเชื่อมต่อใหม่"
+msgid ""
+"OhnPay connected this site, but WordPress could not save the keys. Check the "
+"database, then press Connect again."
+msgstr ""
+"OhnPay เชื่อมต่อเว็บนี้แล้ว แต่ WordPress บันทึก key ไม่ได้ ตรวจฐานข้อมูลแล้วกดเชื่อมต่อใหม่"
 
 #. translators: %s: Live or Sandbox
 #: src/Notice.php:64
@@ -210,20 +281,34 @@ msgid "Disconnected from OhnPay (%s). This site's key no longer works."
 msgstr "เลิกเชื่อมต่อกับ OhnPay แล้ว (%s) key ของเว็บนี้ใช้ไม่ได้อีก"
 
 #: src/Notice.php:66
-msgid "OhnPay did not accept the key, so it was deleted from this site. It was revoked already, or this site's clock is wrong: check in the OhnPay dashboard that this site is no longer connected."
-msgstr "OhnPay ไม่รับ key นี้ จึงลบออกจากเว็บแล้ว key อาจถูกเพิกถอนไปก่อน หรือนาฬิกาของเว็บไม่ตรง ตรวจในแดชบอร์ด OhnPay ว่าเว็บนี้ไม่ได้เชื่อมต่ออยู่แล้ว"
+msgid ""
+"OhnPay did not accept the key, so it was deleted from this site. It was "
+"revoked already, or this site's clock is wrong: check in the OhnPay "
+"dashboard that this site is no longer connected."
+msgstr ""
+"OhnPay ไม่รับ key นี้ จึงลบออกจากเว็บแล้ว key อาจถูกเพิกถอนไปก่อน หรือนาฬิกาของเว็บไม่ตรง "
+"ตรวจในแดชบอร์ด OhnPay ว่าเว็บนี้ไม่ได้เชื่อมต่ออยู่แล้ว"
 
 #: src/Notice.php:68
-msgid "Not disconnected: OhnPay did not confirm it. The key is still saved here. Try again in a moment, or disconnect this site in the OhnPay dashboard."
-msgstr "ยังไม่ได้เลิกเชื่อมต่อ เพราะ OhnPay ยังไม่ยืนยัน key ยังเก็บอยู่ที่นี่ ลองใหม่ในอีกสักครู่ หรือตัดการเชื่อมต่อของเว็บนี้ในแดชบอร์ด OhnPay"
+msgid ""
+"Not disconnected: OhnPay did not confirm it. The key is still saved here. "
+"Try again in a moment, or disconnect this site in the OhnPay dashboard."
+msgstr ""
+"ยังไม่ได้เลิกเชื่อมต่อ เพราะ OhnPay ยังไม่ยืนยัน key ยังเก็บอยู่ที่นี่ ลองใหม่ในอีกสักครู่ "
+"หรือตัดการเชื่อมต่อของเว็บนี้ในแดชบอร์ด OhnPay"
 
 #: src/Notice.php:70
-msgid "Deleted the copied keys from this site. The site they belong to was not touched."
+msgid ""
+"Deleted the copied keys from this site. The site they belong to was not "
+"touched."
 msgstr "ลบ key ที่ติดมาออกจากเว็บนี้แล้ว เว็บเจ้าของ key ไม่ได้รับผลกระทบ"
 
 #: src/Notice.php:72
-msgid "Deleted the keys from this site. They still work: revoke the API key in the OhnPay dashboard too."
-msgstr "ลบ key ออกจากเว็บนี้แล้ว แต่ key ยังใช้ได้อยู่ ให้เพิกถอน API key ในแดชบอร์ด OhnPay ด้วย"
+msgid ""
+"Deleted the keys from this site. They still work: revoke the API key in the "
+"OhnPay dashboard too."
+msgstr ""
+"ลบ key ออกจากเว็บนี้แล้ว แต่ key ยังใช้ได้อยู่ ให้เพิกถอน API key ในแดชบอร์ด OhnPay ด้วย"
 
 #: src/Notice.php:74
 msgid "Not connected: OhnPay did not confirm it. Press Connect again."
@@ -232,11 +317,15 @@ msgstr "ยังไม่ได้เชื่อมต่อ เพราะ O
 #. translators: %s: OhnPay Transaction ID
 #: src/OrderHooks.php:74
 #, php-format
-msgid "The OhnPay payment %s could not be cancelled, so the customer may still pay it."
+msgid ""
+"The OhnPay payment %s could not be cancelled, so the customer may still pay "
+"it."
 msgstr "ยกเลิกการชำระเงิน OhnPay %s ไม่ได้ ลูกค้าจึงอาจยังจ่ายได้"
 
 #: src/OrderHooks.php:121
-msgid "We have not received your payment yet. If you just paid, refresh this page in a moment."
+msgid ""
+"We have not received your payment yet. If you just paid, refresh this page "
+"in a moment."
 msgstr "เรายังไม่ได้รับการชำระเงิน ถ้าเพิ่งจ่าย รอสักครู่แล้วรีเฟรชหน้านี้"
 
 #: src/OrderHooks.php:123
@@ -246,19 +335,27 @@ msgstr "จ่ายเงินสำหรับคำสั่งซื้อ
 #. translators: %s: OhnPay Transaction ID
 #: src/OrderSync.php:81
 #, php-format
-msgid "The OhnPay payment %s was opened with earlier keys, so this site can no longer follow it. Check in the OhnPay dashboard whether it was paid."
-msgstr "การชำระเงิน OhnPay %s เปิดด้วย key เดิม เว็บนี้จึงติดตามต่อไม่ได้ ตรวจในแดชบอร์ด OhnPay ว่าลูกค้าจ่ายแล้วหรือยัง"
+msgid ""
+"The OhnPay payment %s was opened with earlier keys, so this site can no "
+"longer follow it. Check in the OhnPay dashboard whether it was paid."
+msgstr ""
+"การชำระเงิน OhnPay %s เปิดด้วย key เดิม เว็บนี้จึงติดตามต่อไม่ได้ ตรวจในแดชบอร์ด OhnPay "
+"ว่าลูกค้าจ่ายแล้วหรือยัง"
 
 #. translators: %s: OhnPay Transaction ID
 #: src/OrderSync.php:105
 #, php-format
-msgid "OhnPay payment %s does not match this order. Check it in the OhnPay dashboard before you ship."
+msgid ""
+"OhnPay payment %s does not match this order. Check it in the OhnPay "
+"dashboard before you ship."
 msgstr "การชำระเงิน OhnPay %s ไม่ตรงกับคำสั่งซื้อนี้ ตรวจในแดชบอร์ด OhnPay ก่อนส่งของ"
 
 #. translators: %s: OhnPay Transaction ID
 #: src/OrderSync.php:121
 #, php-format
-msgid "The customer transferred a different amount (%s). Approve or reject it in the OhnPay dashboard."
+msgid ""
+"The customer transferred a different amount (%s). Approve or reject it in "
+"the OhnPay dashboard."
 msgstr "ลูกค้าโอนยอดไม่ตรง (%s) อนุมัติหรือปฏิเสธในแดชบอร์ด OhnPay"
 
 #: src/OrderSync.php:129
@@ -276,32 +373,62 @@ msgstr "การชำระเงิน OhnPay ถูกยกเลิก"
 #. translators: 1: amount in baht, 2: OhnPay Transaction ID
 #: src/OrderSync.php:156
 #, php-format
-msgid "OhnPay reports %1$s baht refunded in total for %2$s. Record the refund here too if you have not."
+msgid ""
+"OhnPay reports %1$s baht refunded in total for %2$s. Record the refund here "
+"too if you have not."
 msgstr "OhnPay แจ้งว่าคืนเงินแล้วรวม %1$s บาท ของ %2$s บันทึกการคืนเงินที่นี่ด้วยถ้ายังไม่ได้ทำ"
 
 #. translators: 1: amount in baht, 2: OhnPay Transaction ID
 #: src/OrderSync.php:186
 #, php-format
-msgid "The customer paid this order again: %1$s baht, OhnPay %2$s. Refund the second payment."
+msgid ""
+"The customer paid this order again: %1$s baht, OhnPay %2$s. Refund the "
+"second payment."
 msgstr "ลูกค้าจ่ายคำสั่งซื้อนี้ซ้ำ: %1$s บาท, OhnPay %2$s คืนเงินของการจ่ายครั้งที่สอง"
 
 #. translators: 1: amount in baht, 2: OhnPay Transaction ID
 #: src/OrderSync.php:200
 #, php-format
-msgid "OhnPay received %1$s baht (%2$s) after this order was cancelled or its total changed. Ship it or refund the customer."
-msgstr "OhnPay ได้รับ %1$s บาท (%2$s) หลังคำสั่งซื้อถูกยกเลิกหรือยอดรวมเปลี่ยน ส่งของหรือคืนเงินให้ลูกค้า"
+msgid ""
+"OhnPay received %1$s baht (%2$s) after this order was cancelled or its total "
+"changed. Ship it or refund the customer."
+msgstr ""
+"OhnPay ได้รับ %1$s บาท (%2$s) หลังคำสั่งซื้อถูกยกเลิกหรือยอดรวมเปลี่ยน "
+"ส่งของหรือคืนเงินให้ลูกค้า"
+
+#: src/PaymentPage.php:43
+msgid "This order is paid."
+msgstr "คำสั่งซื้อนี้ชำระแล้ว"
+
+#: src/PaymentPage.php:44
+msgid "See your order"
+msgstr "ดูคำสั่งซื้อ"
+
+#: src/PaymentPage.php:61
+msgid "Pay now"
+msgstr "ชำระเงิน"
+
+#: src/PaymentPage.php:62
+msgid "Pay on the OhnPay page instead"
+msgstr "ชำระที่หน้า OhnPay แทน"
 
 #: src/Plugin.php:73
 msgid "Settings"
 msgstr "ตั้งค่า"
 
 #: src/Site.php:64
-msgid "OhnPay connects sites with a domain name. This one is opened by its IP address."
+msgid ""
+"OhnPay connects sites with a domain name. This one is opened by its IP "
+"address."
 msgstr "OhnPay เชื่อมต่อเฉพาะเว็บที่มีชื่อโดเมน แต่เว็บนี้เปิดด้วยเลข IP"
 
 #: src/Site.php:70
-msgid "OhnPay connects sites that open with https://. Set up a certificate, then change the Site Address in Settings > General."
-msgstr "OhnPay เชื่อมต่อเฉพาะเว็บที่เปิดด้วย https:// ติดตั้งใบรับรอง (SSL) ก่อน แล้วเปลี่ยนที่อยู่เว็บใน ตั้งค่า > ทั่วไป"
+msgid ""
+"OhnPay connects sites that open with https://. Set up a certificate, then "
+"change the Site Address in Settings > General."
+msgstr ""
+"OhnPay เชื่อมต่อเฉพาะเว็บที่เปิดด้วย https:// ติดตั้งใบรับรอง (SSL) ก่อน แล้วเปลี่ยนที่อยู่เว็บใน "
+"ตั้งค่า > ทั่วไป"
 
 #: src/StatusPanel.php:70
 msgid "In use at checkout"
@@ -316,8 +443,13 @@ msgid "For trying things out. No real money moves."
 msgstr "ไว้ทดลองใช้ ไม่มีเงินจริง"
 
 #: src/StatusPanel.php:82
-msgid "Sign in to OhnPay, pick your store and allow this site. There are no keys to copy. The key this site gets can only open, read and cancel its own payments; it cannot refund."
-msgstr "เข้าสู่ระบบ OhnPay เลือกร้าน แล้วกดอนุญาตเว็บนี้ ไม่ต้องคัดลอก key เว็บนี้จะได้ key ที่เปิด อ่าน และยกเลิกได้เฉพาะการชำระเงินของเว็บเอง คืนเงินไม่ได้"
+msgid ""
+"Sign in to OhnPay, pick your store and allow this site. There are no keys to "
+"copy. The key this site gets can only open, read and cancel its own "
+"payments; it cannot refund."
+msgstr ""
+"เข้าสู่ระบบ OhnPay เลือกร้าน แล้วกดอนุญาตเว็บนี้ ไม่ต้องคัดลอก key เว็บนี้จะได้ key ที่เปิด อ่าน "
+"และยกเลิกได้เฉพาะการชำระเงินของเว็บเอง คืนเงินไม่ได้"
 
 #: src/StatusPanel.php:86 src/StatusPanel.php:112 src/StatusPanel.php:158
 msgid "Connection"
@@ -334,11 +466,20 @@ msgstr "เชื่อมต่อกับ OhnPay"
 #. translators: %s: address of a site, such as shop.example
 #: src/StatusPanel.php:102
 #, php-format
-msgid "The saved keys belong to %s, so this site does not use them and OhnPay is off here. If you moved the shop, connect again, then disconnect the old address in the OhnPay dashboard. If this is a copy for testing, leave it or delete the copied keys."
-msgstr "key ที่บันทึกไว้เป็นของ %s เว็บนี้จึงไม่ใช้ key นั้น และปิด OhnPay ไว้ ถ้าคุณย้ายร้านมาที่นี่ ให้เชื่อมต่อใหม่ แล้วตัดการเชื่อมต่อของที่อยู่เดิมในแดชบอร์ด OhnPay ถ้าเป็นเว็บสำเนาไว้ทดสอบ ปล่อยไว้หรือลบ key ที่ติดมาก็ได้"
+msgid ""
+"The saved keys belong to %s, so this site does not use them and OhnPay is "
+"off here. If you moved the shop, connect again, then disconnect the old "
+"address in the OhnPay dashboard. If this is a copy for testing, leave it or "
+"delete the copied keys."
+msgstr ""
+"key ที่บันทึกไว้เป็นของ %s เว็บนี้จึงไม่ใช้ key นั้น และปิด OhnPay ไว้ ถ้าคุณย้ายร้านมาที่นี่ "
+"ให้เชื่อมต่อใหม่ แล้วตัดการเชื่อมต่อของที่อยู่เดิมในแดชบอร์ด OhnPay ถ้าเป็นเว็บสำเนาไว้ทดสอบ "
+"ปล่อยไว้หรือลบ key ที่ติดมาก็ได้"
 
 #: src/StatusPanel.php:107
-msgid "Both addresses are on one domain, which can have one connection: connecting here disconnects the other site."
+msgid ""
+"Both addresses are on one domain, which can have one connection: connecting "
+"here disconnects the other site."
 msgstr "ทั้งสองที่อยู่ใช้โดเมนเดียวกัน ซึ่งเชื่อมต่อได้ครั้งละเว็บเดียว ถ้าเชื่อมต่อที่นี่ อีกเว็บจะหลุด"
 
 #: src/StatusPanel.php:114
@@ -366,7 +507,9 @@ msgid "Disconnect"
 msgstr "เลิกเชื่อมต่อ"
 
 #: src/StatusPanel.php:137
-msgid "This site's key stops working at once, and customers can no longer pay with OhnPay here."
+msgid ""
+"This site's key stops working at once, and customers can no longer pay with "
+"OhnPay here."
 msgstr "key ของเว็บนี้จะใช้ไม่ได้ทันที และลูกค้าจะจ่ายผ่าน OhnPay ที่นี่ไม่ได้"
 
 #: src/StatusPanel.php:140
@@ -384,12 +527,18 @@ msgid "Checked %s."
 msgstr "ตรวจเมื่อ %s"
 
 #: src/StatusPanel.php:164
-msgid "The key was revoked, or this site's clock is more than 5 minutes off. Connect again."
+msgid ""
+"The key was revoked, or this site's clock is more than 5 minutes off. "
+"Connect again."
 msgstr "key ถูกเพิกถอน หรือนาฬิกาของเว็บคลาดเกิน 5 นาที ให้เชื่อมต่อใหม่"
 
 #: src/StatusPanel.php:165
-msgid "The key was revoked or typed wrong, or this site's clock is more than 5 minutes off. Connect to OhnPay, or type the keys again below."
-msgstr "key ถูกเพิกถอนหรือใส่ผิด หรือนาฬิกาของเว็บคลาดเกิน 5 นาที ให้เชื่อมต่อกับ OhnPay หรือใส่ key ใหม่ด้านล่าง"
+msgid ""
+"The key was revoked or typed wrong, or this site's clock is more than 5 "
+"minutes off. Connect to OhnPay, or type the keys again below."
+msgstr ""
+"key ถูกเพิกถอนหรือใส่ผิด หรือนาฬิกาของเว็บคลาดเกิน 5 นาที ให้เชื่อมต่อกับ OhnPay หรือใส่ key "
+"ใหม่ด้านล่าง"
 
 #: src/StatusPanel.php:167
 msgid "Key refused"
@@ -400,7 +549,9 @@ msgid "Cannot check right now"
 msgstr "ตรวจไม่ได้ตอนนี้"
 
 #: src/StatusPanel.php:175
-msgid "OhnPay did not answer. This does not mean the site is disconnected; check again in a moment."
+msgid ""
+"OhnPay did not answer. This does not mean the site is disconnected; check "
+"again in a moment."
 msgstr "OhnPay ไม่ตอบกลับ ไม่ได้แปลว่าการเชื่อมต่อหลุด ลองตรวจอีกครั้งในอีกสักครู่"
 
 #. translators: %s: Live or Sandbox
@@ -436,7 +587,9 @@ msgid "Store closed"
 msgstr "ร้านปิดอยู่"
 
 #: src/StatusPanel.php:217
-msgid "The store is closed in OhnPay, so customers do not see OhnPay at checkout. Open it in the dashboard."
+msgid ""
+"The store is closed in OhnPay, so customers do not see OhnPay at checkout. "
+"Open it in the dashboard."
 msgstr "ร้านปิดอยู่ใน OhnPay ลูกค้าจึงไม่เห็น OhnPay ในหน้าชำระเงิน เปิดร้านได้ในแดชบอร์ด"
 
 #: src/StatusPanel.php:227
@@ -444,8 +597,12 @@ msgid "No way to pay"
 msgstr "ไม่มีช่องทางรับเงิน"
 
 #: src/StatusPanel.php:228
-msgid "The store has no receiving account or payment provider turned on, so customers do not see OhnPay at checkout. Add one in the dashboard."
-msgstr "ร้านยังไม่มีบัญชีรับเงินหรือผู้ให้บริการชำระเงินที่เปิดใช้ ลูกค้าจึงไม่เห็น OhnPay ในหน้าชำระเงิน เพิ่มได้ในแดชบอร์ด"
+msgid ""
+"The store has no receiving account or payment provider turned on, so "
+"customers do not see OhnPay at checkout. Add one in the dashboard."
+msgstr ""
+"ร้านยังไม่มีบัญชีรับเงินหรือผู้ให้บริการชำระเงินที่เปิดใช้ ลูกค้าจึงไม่เห็น OhnPay ในหน้าชำระเงิน "
+"เพิ่มได้ในแดชบอร์ด"
 
 #: src/StatusPanel.php:232
 msgid "Open"
@@ -491,16 +648,25 @@ msgstr "ได้รับล่าสุดเมื่อ %s"
 #: src/StatusPanel.php:273
 #, php-format
 msgid "%1$s request without a valid signature since then, at %2$s."
-msgid_plural "%1$s requests without a valid signature since then, the latest at %2$s."
+msgid_plural ""
+"%1$s requests without a valid signature since then, the latest at %2$s."
 msgstr[0] "หลังจากนั้นมีคำขอที่ลายเซ็นไม่ถูกต้อง %1$s ครั้ง ล่าสุดเมื่อ %2$s"
 
 #: src/StatusPanel.php:283
-msgid "If orders are updated late, connect again to renew the webhook secret. Otherwise someone else sent them: they change nothing."
-msgstr "ถ้าคำสั่งซื้ออัปเดตช้า ให้เชื่อมต่อใหม่เพื่อเปลี่ยน webhook secret ถ้าอัปเดตตามปกติ แปลว่าคนอื่นส่งมา ซึ่งไม่มีผลกับร้าน"
+msgid ""
+"If orders are updated late, connect again to renew the webhook secret. "
+"Otherwise someone else sent them: they change nothing."
+msgstr ""
+"ถ้าคำสั่งซื้ออัปเดตช้า ให้เชื่อมต่อใหม่เพื่อเปลี่ยน webhook secret ถ้าอัปเดตตามปกติ "
+"แปลว่าคนอื่นส่งมา ซึ่งไม่มีผลกับร้าน"
 
 #: src/StatusPanel.php:284
-msgid "If orders are updated late, check the webhook secret. Otherwise someone else sent them: they change nothing."
-msgstr "ถ้าคำสั่งซื้ออัปเดตช้า ให้ตรวจ webhook secret ถ้าอัปเดตตามปกติ แปลว่าคนอื่นส่งมา ซึ่งไม่มีผลกับร้าน"
+msgid ""
+"If orders are updated late, check the webhook secret. Otherwise someone else "
+"sent them: they change nothing."
+msgstr ""
+"ถ้าคำสั่งซื้ออัปเดตช้า ให้ตรวจ webhook secret ถ้าอัปเดตตามปกติ แปลว่าคนอื่นส่งมา "
+"ซึ่งไม่มีผลกับร้าน"
 
 #: src/StatusPanel.php:290
 msgid "Signature refused"
@@ -521,8 +687,12 @@ msgstr "ครั้งแรกจะมาเมื่อลูกค้าจ
 #. translators: %s: number of orders
 #: src/StatusPanel.php:338
 #, php-format
-msgid "%s order is waiting for its payment. This site will not learn that the customer paid."
-msgid_plural "%s orders are waiting for their payment. This site will not learn that the customers paid."
+msgid ""
+"%s order is waiting for its payment. This site will not learn that the "
+"customer paid."
+msgid_plural ""
+"%s orders are waiting for their payment. This site will not learn that the "
+"customers paid."
 msgstr[0] "มี %s คำสั่งซื้อรอจ่ายเงินอยู่ หลังจากนี้เว็บจะไม่รู้ว่าลูกค้าจ่ายแล้ว"
 
 #: src/StatusPanel.php:357
@@ -530,8 +700,11 @@ msgid "Delete the keys"
 msgstr "ลบ key"
 
 #: src/StatusPanel.php:358
-msgid "Deletes the keys you typed from this site. They keep working until you revoke the API key in the OhnPay dashboard."
-msgstr "ลบ key ที่คุณใส่เองออกจากเว็บนี้ key ยังใช้ได้จนกว่าจะเพิกถอน API key ในแดชบอร์ด OhnPay"
+msgid ""
+"Deletes the keys you typed from this site. They keep working until you "
+"revoke the API key in the OhnPay dashboard."
+msgstr ""
+"ลบ key ที่คุณใส่เองออกจากเว็บนี้ key ยังใช้ได้จนกว่าจะเพิกถอน API key ในแดชบอร์ด OhnPay"
 
 #: src/StatusPanel.php:376
 msgid "Open the OhnPay dashboard"

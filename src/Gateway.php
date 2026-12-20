@@ -56,6 +56,17 @@ final class Gateway extends \WC_Payment_Gateway
                 'type' => 'textarea',
                 'default' => __('Pay on the next page and we confirm your order as soon as the payment is verified.', 'ohnpay-for-woocommerce'),
             ],
+            'checkout_style' => [
+                'title' => __('Payment page', 'ohnpay-for-woocommerce'),
+                'type' => 'select',
+                'options' => [
+                    Settings::REDIRECT => __('Redirect: the customer goes to the OhnPay page and comes back', 'ohnpay-for-woocommerce'),
+                    Settings::MODAL => __('Modal: it opens over your shop', 'ohnpay-for-woocommerce'),
+                    Settings::INLINE => __('Inline: it opens inside your shop\'s page', 'ohnpay-for-woocommerce'),
+                ],
+                'description' => __('Modal and Inline work on a connected site. With keys typed by hand, add this site to Allowed origins in the OhnPay dashboard first. Where they cannot open, the customer goes to the OhnPay page.', 'ohnpay-for-woocommerce'),
+                'default' => Settings::REDIRECT,
+            ],
             'payment_minutes' => [
                 'title' => __('Time to pay (minutes)', 'ohnpay-for-woocommerce'),
                 'type' => 'number',
@@ -112,14 +123,23 @@ final class Gateway extends \WC_Payment_Gateway
     public function process_payment($order_id): array
     {
         try {
-            return [
-                'result' => 'success',
-                'redirect' => Checkout::start((int) $order_id),
-            ];
+            $url = Checkout::start((int) $order_id);
         } catch (PaymentException $error) {
             // Both checkouts show the message of an exception thrown here.
             throw new \Exception(esc_html($error->getMessage()));
         }
+
+        // A payment that is open is shown on the order's own payment page; a paid order is not paid there again.
+        $order = wc_get_order($order_id);
+        $isEmbedded = Settings::checkoutStyle() !== Settings::REDIRECT;
+        if ($isEmbedded && $order instanceof \WC_Order && $url !== $order->get_checkout_order_received_url()) {
+            $url = $order->get_checkout_payment_url(true);
+        }
+
+        return [
+            'result' => 'success',
+            'redirect' => $url,
+        ];
     }
 
     /** Makes "Enable" in the list of payment methods open the settings until the mode in use has keys. */

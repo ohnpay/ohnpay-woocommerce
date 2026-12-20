@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-15T08:41:29+00:00\n"
+"POT-Creation-Date: 2026-12-20T13:59:31+00:00\n"
 "Project-Id-Version: OhnPay for WooCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ohnpay-for-woocommerce\n"
 "X-Domain: ohnpay-for-woocommerce\n"
@@ -117,64 +117,84 @@ msgid "Pay on the next page and we confirm your order as soon as the payment is 
 msgstr ""
 
 #: src/Gateway.php:60
-msgid "Time to pay (minutes)"
+msgid "Payment page"
 msgstr ""
 
-#: src/Gateway.php:62
-msgid "Between 5 and 1440. After it ends the order fails, and the customer can start again."
+#: src/Gateway.php:63
+msgid "Redirect: the customer goes to the OhnPay page and comes back"
+msgstr ""
+
+#: src/Gateway.php:64
+msgid "Modal: it opens over your shop"
+msgstr ""
+
+#: src/Gateway.php:65
+msgid "Inline: it opens inside your shop's page"
 msgstr ""
 
 #: src/Gateway.php:67
+msgid "Modal and Inline work on a connected site. With keys typed by hand, add this site to Allowed origins in the OhnPay dashboard first. Where they cannot open, the customer goes to the OhnPay page."
+msgstr ""
+
+#: src/Gateway.php:71
+msgid "Time to pay (minutes)"
+msgstr ""
+
+#: src/Gateway.php:73
+msgid "Between 5 and 1440. After it ends the order fails, and the customer can start again."
+msgstr ""
+
+#: src/Gateway.php:78
 msgid "Test mode"
 msgstr ""
 
-#: src/Gateway.php:69
+#: src/Gateway.php:80
 msgid "Use Sandbox: no real money moves"
 msgstr ""
 
-#: src/Gateway.php:138
+#: src/Gateway.php:158
 msgid "OhnPay takes Thai baht only. Change the shop's currency to THB to use it."
 msgstr ""
 
 #. translators: %s: Live or Sandbox
-#: src/Gateway.php:142
+#: src/Gateway.php:162
 #, php-format
 msgid "OhnPay does not show at checkout: \"Test mode\" below sets it to %s, which is not connected."
 msgstr ""
 
-#: src/Gateway.php:146
+#: src/Gateway.php:166
 msgid "OhnPay does not show at checkout yet. Tick \"Show OhnPay at checkout\" below and save."
 msgstr ""
 
-#: src/Gateway.php:190
+#: src/Gateway.php:210
 msgid "Saved. Type a new one to replace it."
 msgstr ""
 
 #. translators: %s: Live or Sandbox
-#: src/Gateway.php:197
+#: src/Gateway.php:217
 #, php-format
 msgid "Set up %s by hand"
 msgstr ""
 
-#: src/Gateway.php:200
+#: src/Gateway.php:220
 msgid "Only if you cannot use the connect button. Copy the keys from the OhnPay dashboard, under API keys. The webhook secret is the one on that same page, not the secret of a webhook endpoint."
 msgstr ""
 
 #. translators: 1: field name, 2: live_ or test_
-#: src/Gateway.php:235
+#: src/Gateway.php:255
 #, php-format
 msgid "%1$s was not saved: it does not look like a key of this mode (%2$s)."
 msgstr ""
 
-#: src/Gateway.php:252
+#: src/Gateway.php:272
 msgid "API key"
 msgstr ""
 
-#: src/Gateway.php:253
+#: src/Gateway.php:273
 msgid "Secret key"
 msgstr ""
 
-#: src/Gateway.php:254
+#: src/Gateway.php:274
 msgid "Webhook secret"
 msgstr ""
 
@@ -288,6 +308,22 @@ msgstr ""
 #: src/OrderSync.php:200
 #, php-format
 msgid "OhnPay received %1$s baht (%2$s) after this order was cancelled or its total changed. Ship it or refund the customer."
+msgstr ""
+
+#: src/PaymentPage.php:43
+msgid "This order is paid."
+msgstr ""
+
+#: src/PaymentPage.php:44
+msgid "See your order"
+msgstr ""
+
+#: src/PaymentPage.php:61
+msgid "Pay now"
+msgstr ""
+
+#: src/PaymentPage.php:62
+msgid "Pay on the OhnPay page instead"
 msgstr ""
 
 #: src/Plugin.php:73

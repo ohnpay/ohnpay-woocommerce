@@ -37,6 +37,18 @@ Deleting the plugin disconnects both modes by the same rules. Deactivating it do
 
 A copy or a moved shop does not use the saved keys, as they are kept with the site's address (domain, port and folder). OhnPay stays off there until the site is connected again.
 
+## Payment page
+
+The **Payment page** setting picks what the customer sees after "Place order":
+
+| Setting | What happens |
+|---|---|
+| Redirect (default) | They go to the OhnPay page and come back |
+| Modal | The OhnPay page opens over the order's payment page in the shop |
+| Inline | It opens inside that page |
+
+Modal and Inline load `https://js.ohnpay.com/v1/ohnpay.js` on WooCommerce's payment page of the order, so they work the same from both checkouts and when an order is paid later. They need a connected site, or with keys typed by hand this site in the store's Allowed origins. Where they cannot open, the customer goes to the OhnPay page. They also bring the customer back on `http://localhost`, which Redirect cannot.
+
 ## How an order follows its payment
 
 | OhnPay | WooCommerce order |
@@ -69,6 +81,7 @@ src/
 ├── WebhookHistory.php       # when webhooks arrived, for the panel
 ├── Uninstaller.php          # deleting the plugin
 ├── Checkout.php             # starts a payment, or finds the one still open
+├── PaymentPage.php          # the modal and inline checkout, with assets/checkout.js
 ├── Attempts.php             # the OhnPay Orders made for one WooCommerce order
 ├── OrderSync.php            # every status change of an order
 ├── OrderLock.php            # one request at a time per order
@@ -90,6 +103,7 @@ Needs only Docker.
 composer install
 dev/setup.sh   # http://localhost:8099, admin / admin
 dev/test.sh    # the tests, on that site's WooCommerce and database
+node --test tests/checkout.test.mjs   # assets/checkout.js
 dev/stop.sh    # remove the site
 ```
 

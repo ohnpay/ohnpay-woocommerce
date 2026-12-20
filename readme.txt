@@ -17,6 +17,7 @@ Your customer pays on OhnPay's page by bank transfer, PromptPay or the other way
 * Connect with one button. There are no keys to copy.
 * The key your site gets can only open, read and cancel its own payments. It cannot refund or see your other orders.
 * The settings page shows whether the connection, your store and the webhooks work.
+* The payment page opens on OhnPay's site, or as a modal or inline in your shop.
 * Works with the Checkout block, the classic checkout and both order storages.
 
 Needs WooCommerce 8.2 or later, a shop in Thai baht and an OhnPay store.
@@ -45,6 +46,7 @@ This plugin works with OhnPay (https://ohnpay.com), which verifies the payments.
 
 * When you press "Connect to OhnPay", your browser opens dashboard.ohnpay.com with the address of your site.
 * When a customer starts to pay, the plugin sends the amount, the order number, the shop's name and the customer's name, email and phone number to api.ohnpay.com, or to sandbox-api.ohnpay.com in test mode. The customer pays on OhnPay's page.
+* If you set "Payment page" to Modal or Inline, the customer's browser loads js.ohnpay.com/v1/ohnpay.js on the order's payment page, which shows OhnPay's page inside your shop.
 * While a payment is open, and to show or hide the payment method, the plugin reads its status and the store's payment methods from the same servers.
 
 Terms: https://ohnpay.com/terms. Privacy policy: https://ohnpay.com/privacy.
