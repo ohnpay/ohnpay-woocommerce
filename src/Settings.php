@@ -10,6 +10,11 @@ final class Settings
     public const LIVE = 'live';
     public const TEST = 'test';
 
+    /** How the customer sees OhnPay's checkout. */
+    public const REDIRECT = 'redirect';
+    public const MODAL = 'modal';
+    public const INLINE = 'inline';
+
     private const DEFAULT_PAYMENT_MINUTES = 15;
 
     public static function isEnabled(): bool
@@ -33,6 +38,14 @@ final class Settings
     public static function url(): string
     {
         return admin_url('admin.php?page=wc-settings&tab=checkout&section=' . Plugin::GATEWAY_ID);
+    }
+
+    /** Redirect unless the shop chose otherwise: it needs nothing of the site or the browser. */
+    public static function checkoutStyle(): string
+    {
+        $style = self::get('checkout_style');
+
+        return in_array($style, [self::MODAL, self::INLINE], true) ? $style : self::REDIRECT;
     }
 
     /** How long a customer has to transfer, in seconds; the API takes 1 minute to 1 day. */
