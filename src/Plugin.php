@@ -77,6 +77,7 @@ final class Plugin
 
         ConnectionController::register();
         StatusPanel::register();
+        TestModeNotice::register();
         WebhookController::register();
         SyncScheduler::register();
         OrderHooks::register();

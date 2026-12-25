@@ -28,6 +28,15 @@ final class Settings
         return self::get('testmode') === 'no' ? self::LIVE : self::TEST;
     }
 
+    /**
+     * Whether this visitor may pay in the mode in use. A Sandbox payment completes
+     * an order without any money, so only those who run the shop may make one.
+     */
+    public static function isOpenToVisitor(): bool
+    {
+        return self::mode() === self::LIVE || current_user_can('manage_woocommerce');
+    }
+
     /** What OhnPay calls the mode, the same in every language. */
     public static function label(string $mode): string
     {

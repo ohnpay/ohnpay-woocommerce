@@ -9,7 +9,7 @@ Needs WordPress 6.4, WooCommerce 8.2 and PHP 7.4 or later, and a shop in Thai ba
 1. Build the zip (below) and upload it in Plugins > Add New > Upload Plugin.
 2. Open WooCommerce > Settings > Payments > OhnPay and press **Connect to OhnPay** under Sandbox or Live.
 3. Sign in on the OhnPay dashboard, pick the store and allow the site. The browser comes back connected.
-4. Tick "Show OhnPay at checkout" and save. New shops start in test mode; turn it off to use Live.
+4. Tick "Show OhnPay at checkout" and save. New shops start in test mode, where only people who manage the shop see OhnPay at checkout; turn it off to use Live.
 
 Live and Sandbox are connected apart, each with a key of its own that can only open, read and cancel this site's payments. Live needs `https`; Sandbox also takes `http://localhost`. Where the button cannot be used, "Set up by hand" takes an API key, secret key and webhook secret.
 
@@ -74,6 +74,7 @@ src/
 ├── Gateway.php              # the payment method and its settings
 ├── StatusPanel.php          # the top of the settings page
 ├── ConnectionController.php # its buttons, and the way back from OhnPay
+├── TestModeNotice.php       # the reminder in wp-admin while in test mode
 ├── Connection.php           # connect and disconnect
 ├── Credentials.php          # the saved keys, for this site only
 ├── Site.php                 # the site's origin and address
@@ -114,8 +115,12 @@ composer update ohnpay/ohnpay-php   # the zip gets the SDK that is in vendor/
 dev/build.sh                        # dist/ohnpay-for-woocommerce.zip
 ```
 
-The build moves the SDK to the namespace `OhnPay\WooCommerce\Sdk`, so another plugin may bring its own version, and leaves out `dev/`, `tests/` and every development package. The version is in `ohnpay-for-woocommerce.php`, `readme.txt` and `src/Plugin.php`; the build stops when they differ.
+The build moves the SDK to the namespace `OhnPay\WooCommerce\Sdk`, so another plugin may bring its own version, and leaves out `dev/`, `tests/` and every development package. The version is in `ohnpay-for-woocommerce.php`, `readme.txt` and `src/Plugin.php`; the build stops when they differ, and when a file has what looks like an OhnPay API key.
 
 Before a release, install the zip on a clean site and run [Plugin Check](https://wordpress.org/plugins/plugin-check/): `wp plugin check ohnpay-for-woocommerce`.
 
 Strings are English in the code, with Thai in `languages/`. After changing one, run `wp i18n make-pot` with `--exclude=vendor,dev,tests,dist`, update `ohnpay-for-woocommerce-th.po` with `msgmerge`, and rebuild its `.mo` with `msgfmt`.
+
+## License
+
+[GPL-2.0-or-later](LICENSE). The SDK in the zip is under the MIT license.

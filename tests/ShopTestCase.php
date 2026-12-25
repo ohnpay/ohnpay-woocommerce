@@ -14,6 +14,9 @@ abstract class ShopTestCase extends TestCase
 {
     protected const WEBHOOK_SECRET = 'whsec-for-tests';
 
+    /** Who runs the shop: in test mode nobody else can pay. */
+    protected const ADMIN = 1;
+
     protected FakeOhnPay $ohnpay;
 
     /** @var callable */
@@ -21,6 +24,7 @@ abstract class ShopTestCase extends TestCase
 
     protected function setUp(): void
     {
+        wp_set_current_user(self::ADMIN);
         update_option('woocommerce_ohnpay_settings', [
             'enabled' => 'yes',
             'testmode' => 'yes',
@@ -46,6 +50,7 @@ abstract class ShopTestCase extends TestCase
     {
         remove_filter('pre_http_request', $this->http);
         as_unschedule_all_actions('', [], 'ohnpay');
+        wp_set_current_user(0);
     }
 
     protected function createOrder(string $total = '500.00', string $phone = '081-234 5678'): \WC_Order

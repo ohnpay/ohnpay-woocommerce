@@ -10,8 +10,6 @@ use OhnPay\WooCommerce\StatusPanel;
 /** A shop at https://shop.example, and an admin who presses the buttons of its settings page. */
 abstract class ConnectTestCase extends ShopTestCase
 {
-    protected const ADMIN = 1;
-
     /** @var array{home: string, siteurl: string} */
     private array $address;
 

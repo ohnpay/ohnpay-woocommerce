@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: OhnPay for WooCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ohnpay-for-"
 "woocommerce\n"
-"POT-Creation-Date: 2026-12-20T13:59:31+00:00\n"
+"POT-Creation-Date: 2026-12-25T04:35:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -45,46 +45,46 @@ msgstr ""
 msgid "https://ohnpay.com"
 msgstr ""
 
-#: src/Checkout.php:33
+#: src/Checkout.php:38
 msgid "We are still updating this order. Please try again in a moment."
 msgstr "กำลังอัปเดตคำสั่งซื้อนี้อยู่ ลองอีกครั้งในอีกสักครู่"
 
-#: src/Checkout.php:68
+#: src/Checkout.php:73
 msgid ""
 "We received your payment and the shop is checking it. Please do not pay "
 "again."
 msgstr "เราได้รับเงินแล้วและร้านกำลังตรวจสอบ ไม่ต้องจ่ายซ้ำ"
 
-#: src/Checkout.php:118 src/OrderHooks.php:118
+#: src/Checkout.php:123 src/OrderHooks.php:118
 msgid ""
 "We received your transfer and the shop is checking it. Please do not pay "
 "again."
 msgstr "เราได้รับการโอนแล้วและร้านกำลังตรวจสอบ ไม่ต้องจ่ายซ้ำ"
 
 #. translators: 1: OhnPay Transaction ID, 2: Live or Sandbox
-#: src/Checkout.php:175
+#: src/Checkout.php:180
 #, php-format
 msgid "OhnPay payment page opened: %1$s (%2$s)."
 msgstr "เปิดหน้าชำระเงิน OhnPay แล้ว: %1$s (%2$s)"
 
 #. translators: 1: order number, 2: shop name
-#: src/Checkout.php:225
+#: src/Checkout.php:230
 #, php-format
 msgid "Order #%1$s, %2$s"
 msgstr "คำสั่งซื้อ #%1$s, %2$s"
 
-#: src/Checkout.php:262
-msgid ""
-"Your last payment is still being checked. Please wait a moment and try again."
-msgstr "การจ่ายครั้งก่อนยังตรวจสอบไม่เสร็จ รอสักครู่แล้วลองใหม่"
-
-#: src/Checkout.php:266
+#: src/Checkout.php:263
 msgid ""
 "This shop cannot take this payment method right now. Please choose another "
 "one or contact the shop."
 msgstr "ตอนนี้ร้านรับชำระด้วยวิธีนี้ไม่ได้ เลือกวิธีอื่นหรือติดต่อร้าน"
 
-#: src/Checkout.php:268
+#: src/Checkout.php:272
+msgid ""
+"Your last payment is still being checked. Please wait a moment and try again."
+msgstr "การจ่ายครั้งก่อนยังตรวจสอบไม่เสร็จ รอสักครู่แล้วลองใหม่"
+
+#: src/Checkout.php:278
 msgid ""
 "We could not open the payment page. You have not been charged. Please try "
 "again."
@@ -158,7 +158,9 @@ msgid ""
 "Modal and Inline work on a connected site. With keys typed by hand, add this "
 "site to Allowed origins in the OhnPay dashboard first. Where they cannot "
 "open, the customer goes to the OhnPay page."
-msgstr "Modal และ Inline ใช้ได้กับเว็บที่กดเชื่อมต่อแล้ว ถ้ากรอก key เอง ให้เพิ่มเว็บนี้ใน Allowed origins ที่หลังบ้าน OhnPay ก่อน ถ้าเปิดไม่ได้ ลูกค้าจะไปที่หน้า OhnPay แทน"
+msgstr ""
+"Modal และ Inline ใช้ได้กับเว็บที่กดเชื่อมต่อแล้ว ถ้ากรอก key เอง ให้เพิ่มเว็บนี้ใน Allowed "
+"origins ที่หลังบ้าน OhnPay ก่อน ถ้าเปิดไม่ได้ ลูกค้าจะไปที่หน้า OhnPay แทน"
 
 #: src/Gateway.php:71
 msgid "Time to pay (minutes)"
@@ -178,13 +180,25 @@ msgstr "โหมดทดสอบ"
 msgid "Use Sandbox: no real money moves"
 msgstr "ใช้ Sandbox ไม่มีเงินจริง"
 
-#: src/Gateway.php:158
+#: src/Gateway.php:81
+msgid ""
+"Customers do not see OhnPay in test mode, only people who manage this shop. "
+"Turn it off to take real payments."
+msgstr "ในโหมดทดสอบ ลูกค้าจะไม่เห็น OhnPay มีเฉพาะผู้ดูแลร้านที่เห็น ปิดโหมดนี้เพื่อรับเงินจริง"
+
+#: src/Gateway.php:127
+msgid ""
+"Test mode: no real money moves, and only people who manage this shop see "
+"this payment method."
+msgstr "โหมดทดสอบ: ไม่มีเงินจริงเคลื่อนไหว และมีเฉพาะผู้ดูแลร้านที่เห็นวิธีชำระเงินนี้"
+
+#: src/Gateway.php:170
 msgid ""
 "OhnPay takes Thai baht only. Change the shop's currency to THB to use it."
 msgstr "OhnPay รับเฉพาะเงินบาท เปลี่ยนสกุลเงินของร้านเป็น THB ก่อนใช้งาน"
 
 #. translators: %s: Live or Sandbox
-#: src/Gateway.php:162
+#: src/Gateway.php:174
 #, php-format
 msgid ""
 "OhnPay does not show at checkout: \"Test mode\" below sets it to %s, which "
@@ -193,24 +207,24 @@ msgstr ""
 "OhnPay ยังไม่แสดงในหน้าชำระเงิน เพราะ \"โหมดทดสอบ\" ด้านล่างตั้งให้ใช้ %s "
 "ซึ่งยังไม่ได้เชื่อมต่อ"
 
-#: src/Gateway.php:166
+#: src/Gateway.php:178
 msgid ""
 "OhnPay does not show at checkout yet. Tick \"Show OhnPay at checkout\" below "
 "and save."
 msgstr ""
 "OhnPay ยังไม่แสดงในหน้าชำระเงิน ติ๊ก \"แสดง OhnPay ในหน้าชำระเงิน\" ด้านล่างแล้วบันทึก"
 
-#: src/Gateway.php:210
+#: src/Gateway.php:222
 msgid "Saved. Type a new one to replace it."
 msgstr "บันทึกไว้แล้ว พิมพ์ค่าใหม่ถ้าต้องการเปลี่ยน"
 
 #. translators: %s: Live or Sandbox
-#: src/Gateway.php:217
+#: src/Gateway.php:229
 #, php-format
 msgid "Set up %s by hand"
 msgstr "ตั้งค่า %s เอง"
 
-#: src/Gateway.php:220
+#: src/Gateway.php:232
 msgid ""
 "Only if you cannot use the connect button. Copy the keys from the OhnPay "
 "dashboard, under API keys. The webhook secret is the one on that same page, "
@@ -220,20 +234,20 @@ msgstr ""
 "secret คือค่าในหน้าเดียวกันนั้น ไม่ใช่ secret ของ Webhook endpoint"
 
 #. translators: 1: field name, 2: live_ or test_
-#: src/Gateway.php:255
+#: src/Gateway.php:267
 #, php-format
 msgid "%1$s was not saved: it does not look like a key of this mode (%2$s)."
 msgstr "ไม่ได้บันทึก %1$s เพราะดูไม่ใช่ key ของโหมดนี้ (%2$s)"
 
-#: src/Gateway.php:272
+#: src/Gateway.php:284
 msgid "API key"
 msgstr "API key"
 
-#: src/Gateway.php:273
+#: src/Gateway.php:285
 msgid "Secret key"
 msgstr "Secret key"
 
-#: src/Gateway.php:274
+#: src/Gateway.php:286
 msgid "Webhook secret"
 msgstr "Webhook secret"
 
@@ -741,3 +755,13 @@ msgstr "Mobile banking"
 #: src/StatusPanel.php:403
 msgid "Buy now, pay later"
 msgstr "ซื้อก่อนจ่ายทีหลัง"
+
+#: src/TestModeNotice.php:27
+msgid ""
+"OhnPay is in test mode: customers do not see it at checkout, and no real "
+"money moves."
+msgstr "OhnPay อยู่ในโหมดทดสอบ: ลูกค้าไม่เห็น OhnPay ในหน้าชำระเงิน และไม่มีเงินจริงเคลื่อนไหว"
+
+#: src/TestModeNotice.php:28
+msgid "OhnPay settings"
+msgstr "การตั้งค่า OhnPay"
