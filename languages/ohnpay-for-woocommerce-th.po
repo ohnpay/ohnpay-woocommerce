@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: OhnPay for WooCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ohnpay-for-"
 "woocommerce\n"
-"POT-Creation-Date: 2026-12-25T04:35:48+00:00\n"
+"POT-Creation-Date: 2026-12-25T05:27:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -98,7 +98,7 @@ msgstr "ไม่รู้จักโหมดนี้"
 msgid "You may not change the payment settings of this shop."
 msgstr "คุณไม่มีสิทธิ์เปลี่ยนการตั้งค่าการชำระเงินของร้านนี้"
 
-#: src/Gateway.php:20
+#: src/Gateway.php:23
 msgid ""
 "Customers pay on OhnPay's page by bank transfer or the other ways you turned "
 "on in the OhnPay dashboard. The money goes straight to your own account; "
@@ -107,53 +107,53 @@ msgstr ""
 "ลูกค้าจ่ายที่หน้าของ OhnPay ด้วยการโอนหรือช่องทางอื่นที่คุณเปิดไว้ในแดชบอร์ด OhnPay "
 "เงินเข้าบัญชีของคุณโดยตรง OhnPay แค่ตรวจสอบให้"
 
-#: src/Gateway.php:43
+#: src/Gateway.php:46
 msgid "Enable"
 msgstr "เปิดใช้"
 
-#: src/Gateway.php:45
+#: src/Gateway.php:48
 msgid "Show OhnPay at checkout"
 msgstr "แสดง OhnPay ในหน้าชำระเงิน"
 
-#: src/Gateway.php:49
+#: src/Gateway.php:52
 msgid "Title"
 msgstr "ชื่อ"
 
-#: src/Gateway.php:51
+#: src/Gateway.php:54
 msgid "What the customer sees at checkout."
 msgstr "ข้อความที่ลูกค้าเห็นในหน้าชำระเงิน"
 
-#: src/Gateway.php:52
+#: src/Gateway.php:55
 msgid "Bank transfer / PromptPay"
 msgstr "โอนเงิน / พร้อมเพย์"
 
-#: src/Gateway.php:55
+#: src/Gateway.php:58
 msgid "Description"
 msgstr "คำอธิบาย"
 
-#: src/Gateway.php:57
+#: src/Gateway.php:60
 msgid ""
 "Pay on the next page and we confirm your order as soon as the payment is "
 "verified."
 msgstr "จ่ายเงินในหน้าถัดไป ร้านจะยืนยันคำสั่งซื้อทันทีที่ตรวจสอบการชำระเงินแล้ว"
 
-#: src/Gateway.php:60
+#: src/Gateway.php:63
 msgid "Payment page"
 msgstr "หน้าชำระเงิน"
 
-#: src/Gateway.php:63
+#: src/Gateway.php:66
 msgid "Redirect: the customer goes to the OhnPay page and comes back"
 msgstr "Redirect: ลูกค้าไปที่หน้า OhnPay แล้วกลับมา"
 
-#: src/Gateway.php:64
+#: src/Gateway.php:67
 msgid "Modal: it opens over your shop"
 msgstr "Modal: เปิดทับหน้าร้านของคุณ"
 
-#: src/Gateway.php:65
+#: src/Gateway.php:68
 msgid "Inline: it opens inside your shop's page"
 msgstr "Inline: เปิดอยู่ในหน้าร้านของคุณ"
 
-#: src/Gateway.php:67
+#: src/Gateway.php:70
 msgid ""
 "Modal and Inline work on a connected site. With keys typed by hand, add this "
 "site to Allowed origins in the OhnPay dashboard first. Where they cannot "
@@ -162,43 +162,43 @@ msgstr ""
 "Modal และ Inline ใช้ได้กับเว็บที่กดเชื่อมต่อแล้ว ถ้ากรอก key เอง ให้เพิ่มเว็บนี้ใน Allowed "
 "origins ที่หลังบ้าน OhnPay ก่อน ถ้าเปิดไม่ได้ ลูกค้าจะไปที่หน้า OhnPay แทน"
 
-#: src/Gateway.php:71
+#: src/Gateway.php:74
 msgid "Time to pay (minutes)"
 msgstr "เวลาให้จ่าย (นาที)"
 
-#: src/Gateway.php:73
+#: src/Gateway.php:76
 msgid ""
 "Between 5 and 1440. After it ends the order fails, and the customer can "
 "start again."
 msgstr "ตั้งได้ 5 ถึง 1440 เมื่อหมดเวลา คำสั่งซื้อจะเป็น \"ล้มเหลว\" และลูกค้าเริ่มจ่ายใหม่ได้"
 
-#: src/Gateway.php:78
+#: src/Gateway.php:81
 msgid "Test mode"
 msgstr "โหมดทดสอบ"
 
-#: src/Gateway.php:80
+#: src/Gateway.php:83
 msgid "Use Sandbox: no real money moves"
 msgstr "ใช้ Sandbox ไม่มีเงินจริง"
 
-#: src/Gateway.php:81
+#: src/Gateway.php:84
 msgid ""
 "Customers do not see OhnPay in test mode, only people who manage this shop. "
 "Turn it off to take real payments."
 msgstr "ในโหมดทดสอบ ลูกค้าจะไม่เห็น OhnPay มีเฉพาะผู้ดูแลร้านที่เห็น ปิดโหมดนี้เพื่อรับเงินจริง"
 
-#: src/Gateway.php:127
+#: src/Gateway.php:130
 msgid ""
 "Test mode: no real money moves, and only people who manage this shop see "
 "this payment method."
 msgstr "โหมดทดสอบ: ไม่มีเงินจริงเคลื่อนไหว และมีเฉพาะผู้ดูแลร้านที่เห็นวิธีชำระเงินนี้"
 
-#: src/Gateway.php:170
+#: src/Gateway.php:173
 msgid ""
 "OhnPay takes Thai baht only. Change the shop's currency to THB to use it."
 msgstr "OhnPay รับเฉพาะเงินบาท เปลี่ยนสกุลเงินของร้านเป็น THB ก่อนใช้งาน"
 
 #. translators: %s: Live or Sandbox
-#: src/Gateway.php:174
+#: src/Gateway.php:177
 #, php-format
 msgid ""
 "OhnPay does not show at checkout: \"Test mode\" below sets it to %s, which "
@@ -207,47 +207,50 @@ msgstr ""
 "OhnPay ยังไม่แสดงในหน้าชำระเงิน เพราะ \"โหมดทดสอบ\" ด้านล่างตั้งให้ใช้ %s "
 "ซึ่งยังไม่ได้เชื่อมต่อ"
 
-#: src/Gateway.php:178
+#: src/Gateway.php:181
 msgid ""
 "OhnPay does not show at checkout yet. Tick \"Show OhnPay at checkout\" below "
 "and save."
 msgstr ""
 "OhnPay ยังไม่แสดงในหน้าชำระเงิน ติ๊ก \"แสดง OhnPay ในหน้าชำระเงิน\" ด้านล่างแล้วบันทึก"
 
-#: src/Gateway.php:222
+#: src/Gateway.php:225
 msgid "Saved. Type a new one to replace it."
 msgstr "บันทึกไว้แล้ว พิมพ์ค่าใหม่ถ้าต้องการเปลี่ยน"
 
 #. translators: %s: Live or Sandbox
-#: src/Gateway.php:229
+#: src/Gateway.php:232
 #, php-format
 msgid "Set up %s by hand"
 msgstr "ตั้งค่า %s เอง"
 
-#: src/Gateway.php:232
+#. translators: %s: a heading in the OhnPay dashboard, which is in Thai
+#: src/Gateway.php:235
+#, php-format
 msgid ""
-"Only if you cannot use the connect button. Copy the keys from the OhnPay "
-"dashboard, under API keys. The webhook secret is the one on that same page, "
-"not the secret of a webhook endpoint."
+"Only if you cannot use the connect button. Copy the API key and secret key "
+"from the OhnPay dashboard, on its API key page. Create the webhook secret on "
+"its Webhook page, under \"%s\". It is not the secret of a webhook endpoint."
 msgstr ""
-"ใช้เมื่อกดปุ่มเชื่อมต่อไม่ได้เท่านั้น คัดลอก key จากแดชบอร์ด OhnPay หน้า API key ส่วน webhook "
-"secret คือค่าในหน้าเดียวกันนั้น ไม่ใช่ secret ของ Webhook endpoint"
+"ใช้เมื่อกดปุ่มเชื่อมต่อไม่ได้เท่านั้น คัดลอก API key และ secret key จากแดชบอร์ด OhnPay หน้า "
+"API key ส่วน webhook secret ให้สร้างที่หน้า Webhook ตรง \"%s\" ไม่ใช่ secret ของ "
+"Webhook endpoint"
 
 #. translators: 1: field name, 2: live_ or test_
-#: src/Gateway.php:267
+#: src/Gateway.php:275
 #, php-format
 msgid "%1$s was not saved: it does not look like a key of this mode (%2$s)."
 msgstr "ไม่ได้บันทึก %1$s เพราะดูไม่ใช่ key ของโหมดนี้ (%2$s)"
 
-#: src/Gateway.php:284
+#: src/Gateway.php:292
 msgid "API key"
 msgstr "API key"
 
-#: src/Gateway.php:285
+#: src/Gateway.php:293
 msgid "Secret key"
 msgstr "Secret key"
 
-#: src/Gateway.php:286
+#: src/Gateway.php:294
 msgid "Webhook secret"
 msgstr "Webhook secret"
 
