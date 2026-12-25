@@ -27,10 +27,14 @@ Needs WooCommerce 8.2 or later, a shop in Thai baht and an OhnPay store.
 1. Upload the zip in Plugins > Add New > Upload Plugin, and activate it.
 2. Open WooCommerce > Settings > Payments > OhnPay.
 3. Press "Connect to OhnPay" under Sandbox. Sign in, pick your store and allow the site.
-4. Tick "Show OhnPay at checkout", save, and try an order. No real money moves in Sandbox.
+4. Tick "Show OhnPay at checkout", save, and try an order while signed in as the shop's manager. No real money moves in Sandbox, and customers do not see OhnPay yet.
 5. Connect Live, turn off "Test mode" and save.
 
 == Frequently Asked Questions ==
+
+= Why do customers not see OhnPay at checkout? =
+
+In test mode only people who manage the shop see it, because a Sandbox payment completes an order without any money. Connect Live and turn off "Test mode".
 
 = What happens when I copy the shop to a staging site? =
 
@@ -44,7 +48,7 @@ Deactivating keeps the connection. Deleting the plugin disconnects the site from
 
 This plugin works with OhnPay (https://ohnpay.com), which verifies the payments.
 
-* When you press "Connect to OhnPay", your browser opens dashboard.ohnpay.com with the address of your site.
+* When you press "Connect to OhnPay", your browser opens OhnPay's dashboard (dashboard.ohnpay.com, which leads to merchant.ohnpay.com) with the address of your site.
 * When a customer starts to pay, the plugin sends the amount, the order number, the shop's name and the customer's name, email and phone number to api.ohnpay.com, or to sandbox-api.ohnpay.com in test mode. The customer pays on OhnPay's page.
 * If you set "Payment page" to Modal or Inline, the customer's browser loads js.ohnpay.com/v1/ohnpay.js on the order's payment page, which shows OhnPay's page inside your shop.
 * While a payment is open, and to show or hide the payment method, the plugin reads its status and the store's payment methods from the same servers.

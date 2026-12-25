@@ -78,6 +78,7 @@ final class Gateway extends \WC_Payment_Gateway
                 'title' => __('Test mode', 'ohnpay-for-woocommerce'),
                 'type' => 'checkbox',
                 'label' => __('Use Sandbox: no real money moves', 'ohnpay-for-woocommerce'),
+                'description' => __('Customers do not see OhnPay in test mode, only people who manage this shop. Turn it off to take real payments.', 'ohnpay-for-woocommerce'),
                 'default' => 'yes',
             ],
             'live_keys' => [
@@ -91,13 +92,13 @@ final class Gateway extends \WC_Payment_Gateway
 
     /**
      * Shown only when a payment can really start: keys of this site, baht, and an
-     * amount the store takes. When OhnPay cannot be asked it stays, because the
+     * amount the store takes; in test mode only to those who run the shop. When OhnPay cannot be asked it stays, because the
      * reason may be over by the time the customer pays.
      */
     public function is_available(): bool
     {
         $mode = Settings::mode();
-        if (!parent::is_available() || !Credentials::canCall($mode) || get_woocommerce_currency() !== 'THB') {
+        if (!parent::is_available() || !Settings::isOpenToVisitor() || !Credentials::canCall($mode) || get_woocommerce_currency() !== 'THB') {
             return false;
         }
 
@@ -113,6 +114,17 @@ final class Gateway extends \WC_Payment_Gateway
             && ($options['payOptions'] ?? []) !== []
             && $total >= (float) $options['limits']['minTotalAmount']
             && $total <= (float) $options['limits']['maxTotalAmount'];
+    }
+
+    /** In test mode, tells the shop's own staff what they are looking at: nobody else sees it. */
+    public function get_description(): string
+    {
+        $description = (string) parent::get_description();
+        if (Settings::mode() === Settings::LIVE) {
+            return $description;
+        }
+
+        return trim($description . ' ' . __('Test mode: no real money moves, and only people who manage this shop see this payment method.', 'ohnpay-for-woocommerce'));
     }
 
     /**

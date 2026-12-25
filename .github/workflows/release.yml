@@ -1,0 +1,38 @@
+# Pushing a tag such as v0.1.0 tests that commit, builds the zip and publishes it as a release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The tag is on main and names the plugin's version
+        run: dev/check-tag.sh "$GITHUB_REF_NAME" origin/main
+      - run: composer update --no-dev --no-interaction --no-progress
+      - name: Build the zip
+        run: dev/build.sh
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dev/release-notes.sh "${GITHUB_REF_NAME#v}" > "$RUNNER_TEMP/notes.md"
+          (cd dist && sha256sum ohnpay-for-woocommerce.zip > ohnpay-for-woocommerce.zip.sha256)
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "OhnPay for WooCommerce ${GITHUB_REF_NAME#v}" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            dist/ohnpay-for-woocommerce.zip dist/ohnpay-for-woocommerce.zip.sha256

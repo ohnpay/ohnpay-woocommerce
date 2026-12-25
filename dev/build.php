@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 const SLUG = 'ohnpay-for-woocommerce';
 const SDK_NAMESPACE = 'OhnPay\\WooCommerce\\Sdk';
-const PLUGIN_FILES = ['ohnpay-for-woocommerce.php', 'uninstall.php', 'readme.txt', 'assets', 'languages', 'src'];
+const PLUGIN_FILES = ['ohnpay-for-woocommerce.php', 'uninstall.php', 'readme.txt', 'LICENSE', 'assets', 'languages', 'src'];
 
 [, $plugin, $output] = $argv;
 $sdk = "{$plugin}/vendor/ohnpay/ohnpay-php";
@@ -55,6 +55,8 @@ file_put_contents("{$build}/composer.json", json_encode([
 passthru('composer dump-autoload --no-dev --classmap-authoritative --no-interaction --quiet --working-dir=' . escapeshellarg($build), $failed);
 $failed === 0 || fail('Composer could not write the autoloader');
 
+checkNoKeys($build);
+
 $zip = new ZipArchive();
 $zip->open("{$output}/" . SLUG . '.zip', ZipArchive::CREATE | ZipArchive::OVERWRITE) === true || fail('Cannot write the zip');
 foreach (filesIn($build) as $file) {
@@ -86,6 +88,18 @@ function prefixSdk(string $code, string $file): string
     }
 
     return $result;
+}
+
+/** No API key, of Sandbox or Live, ever ships. Names the place and not the key, as CI logs are public. */
+function checkNoKeys(string $build): void
+{
+    foreach (filesIn($build) as $file) {
+        foreach (explode("\n", (string) file_get_contents($file)) as $index => $line) {
+            if (preg_match('/(?<![A-Za-z0-9])(?:live|test)_[A-Za-z0-9_-]{12,}/', $line) === 1) {
+                fail(substr($file, strlen($build) + 1) . ':' . ($index + 1) . ' has what looks like an OhnPay API key');
+            }
+        }
+    }
 }
 
 /** The version is written in three places, and WordPress reads two of them. */

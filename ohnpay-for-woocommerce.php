@@ -8,7 +8,7 @@
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * WC requires at least: 8.2
- * WC tested up to: 11.3
+ * WC tested up to: 11.4
  * Author: OhnPay
  * Author URI: https://ohnpay.com
  * License: GPL-2.0-or-later

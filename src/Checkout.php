@@ -24,6 +24,11 @@ final class Checkout
      */
     public static function start(int $orderId): string
     {
+        // Also here, as an order's payment page can be opened without choosing a payment method first.
+        if (!Settings::isOpenToVisitor()) {
+            throw new PaymentException(esc_html(self::unavailable()));
+        }
+
         try {
             $url = OrderLock::run($orderId, 10, static function (\WC_Order $order): string {
                 return self::startLocked($order);
@@ -253,6 +258,11 @@ final class Checkout
         return number_format((float) $order->get_total('edit'), 2, '.', '');
     }
 
+    private static function unavailable(): string
+    {
+        return __('This shop cannot take this payment method right now. Please choose another one or contact the shop.', 'ohnpay-for-woocommerce');
+    }
+
     private static function messageFor(OhnPayException $error): string
     {
         $code = $error instanceof ApiException ? $error->getErrorCode() : '';
@@ -263,7 +273,7 @@ final class Checkout
             case 'MERCHANT_CLOSED':
             case 'INSUFFICIENT_CREDIT':
             case 'INVALID_SIGNATURE':
-                return __('This shop cannot take this payment method right now. Please choose another one or contact the shop.', 'ohnpay-for-woocommerce');
+                return self::unavailable();
             default:
                 return __('We could not open the payment page. You have not been charged. Please try again.', 'ohnpay-for-woocommerce');
         }
