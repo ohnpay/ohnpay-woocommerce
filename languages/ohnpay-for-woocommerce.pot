@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T04:35:48+00:00\n"
+"POT-Creation-Date: 2026-12-25T05:27:05+00:00\n"
 "Project-Id-Version: OhnPay for WooCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ohnpay-for-woocommerce\n"
 "X-Domain: ohnpay-for-woocommerce\n"
@@ -84,125 +84,127 @@ msgstr ""
 msgid "You may not change the payment settings of this shop."
 msgstr ""
 
-#: src/Gateway.php:20
+#: src/Gateway.php:23
 msgid "Customers pay on OhnPay's page by bank transfer or the other ways you turned on in the OhnPay dashboard. The money goes straight to your own account; OhnPay only verifies it."
 msgstr ""
 
-#: src/Gateway.php:43
+#: src/Gateway.php:46
 msgid "Enable"
 msgstr ""
 
-#: src/Gateway.php:45
+#: src/Gateway.php:48
 msgid "Show OhnPay at checkout"
 msgstr ""
 
-#: src/Gateway.php:49
+#: src/Gateway.php:52
 msgid "Title"
 msgstr ""
 
-#: src/Gateway.php:51
+#: src/Gateway.php:54
 msgid "What the customer sees at checkout."
 msgstr ""
 
-#: src/Gateway.php:52
+#: src/Gateway.php:55
 msgid "Bank transfer / PromptPay"
 msgstr ""
 
-#: src/Gateway.php:55
+#: src/Gateway.php:58
 msgid "Description"
 msgstr ""
 
-#: src/Gateway.php:57
+#: src/Gateway.php:60
 msgid "Pay on the next page and we confirm your order as soon as the payment is verified."
 msgstr ""
 
-#: src/Gateway.php:60
+#: src/Gateway.php:63
 msgid "Payment page"
 msgstr ""
 
-#: src/Gateway.php:63
+#: src/Gateway.php:66
 msgid "Redirect: the customer goes to the OhnPay page and comes back"
 msgstr ""
 
-#: src/Gateway.php:64
+#: src/Gateway.php:67
 msgid "Modal: it opens over your shop"
 msgstr ""
 
-#: src/Gateway.php:65
+#: src/Gateway.php:68
 msgid "Inline: it opens inside your shop's page"
 msgstr ""
 
-#: src/Gateway.php:67
+#: src/Gateway.php:70
 msgid "Modal and Inline work on a connected site. With keys typed by hand, add this site to Allowed origins in the OhnPay dashboard first. Where they cannot open, the customer goes to the OhnPay page."
 msgstr ""
 
-#: src/Gateway.php:71
+#: src/Gateway.php:74
 msgid "Time to pay (minutes)"
 msgstr ""
 
-#: src/Gateway.php:73
+#: src/Gateway.php:76
 msgid "Between 5 and 1440. After it ends the order fails, and the customer can start again."
 msgstr ""
 
-#: src/Gateway.php:78
+#: src/Gateway.php:81
 msgid "Test mode"
 msgstr ""
 
-#: src/Gateway.php:80
+#: src/Gateway.php:83
 msgid "Use Sandbox: no real money moves"
 msgstr ""
 
-#: src/Gateway.php:81
+#: src/Gateway.php:84
 msgid "Customers do not see OhnPay in test mode, only people who manage this shop. Turn it off to take real payments."
 msgstr ""
 
-#: src/Gateway.php:127
+#: src/Gateway.php:130
 msgid "Test mode: no real money moves, and only people who manage this shop see this payment method."
 msgstr ""
 
-#: src/Gateway.php:170
+#: src/Gateway.php:173
 msgid "OhnPay takes Thai baht only. Change the shop's currency to THB to use it."
 msgstr ""
 
 #. translators: %s: Live or Sandbox
-#: src/Gateway.php:174
+#: src/Gateway.php:177
 #, php-format
 msgid "OhnPay does not show at checkout: \"Test mode\" below sets it to %s, which is not connected."
 msgstr ""
 
-#: src/Gateway.php:178
+#: src/Gateway.php:181
 msgid "OhnPay does not show at checkout yet. Tick \"Show OhnPay at checkout\" below and save."
 msgstr ""
 
-#: src/Gateway.php:222
+#: src/Gateway.php:225
 msgid "Saved. Type a new one to replace it."
 msgstr ""
 
 #. translators: %s: Live or Sandbox
-#: src/Gateway.php:229
+#: src/Gateway.php:232
 #, php-format
 msgid "Set up %s by hand"
 msgstr ""
 
-#: src/Gateway.php:232
-msgid "Only if you cannot use the connect button. Copy the keys from the OhnPay dashboard, under API keys. The webhook secret is the one on that same page, not the secret of a webhook endpoint."
+#. translators: %s: a heading in the OhnPay dashboard, which is in Thai
+#: src/Gateway.php:235
+#, php-format
+msgid "Only if you cannot use the connect button. Copy the API key and secret key from the OhnPay dashboard, on its API key page. Create the webhook secret on its Webhook page, under \"%s\". It is not the secret of a webhook endpoint."
 msgstr ""
 
 #. translators: 1: field name, 2: live_ or test_
-#: src/Gateway.php:267
+#: src/Gateway.php:275
 #, php-format
 msgid "%1$s was not saved: it does not look like a key of this mode (%2$s)."
 msgstr ""
 
-#: src/Gateway.php:284
+#: src/Gateway.php:292
 msgid "API key"
 msgstr ""
 
-#: src/Gateway.php:285
+#: src/Gateway.php:293
 msgid "Secret key"
 msgstr ""
 
-#: src/Gateway.php:286
+#: src/Gateway.php:294
 msgid "Webhook secret"
 msgstr ""
 

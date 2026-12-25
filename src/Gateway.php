@@ -13,6 +13,9 @@ final class Gateway extends \WC_Payment_Gateway
         'test_keys' => Settings::TEST,
     ];
 
+    /** Where the OhnPay dashboard makes the webhook secret that signs a plugin's own payments. */
+    private const WEBHOOK_SECRET_HEADING = 'Secret ของ webhookUrl ใน Order';
+
     public function __construct()
     {
         $this->id = Plugin::GATEWAY_ID;
@@ -227,9 +230,14 @@ final class Gateway extends \WC_Payment_Gateway
 
         /* translators: %s: Live or Sandbox */
         $summary = sprintf(__('Set up %s by hand', 'ohnpay-for-woocommerce'), Settings::label($mode));
+        $about = sprintf(
+            /* translators: %s: a heading in the OhnPay dashboard, which is in Thai */
+            __('Only if you cannot use the connect button. Copy the API key and secret key from the OhnPay dashboard, on its API key page. Create the webhook secret on its Webhook page, under "%s". It is not the secret of a webhook endpoint.', 'ohnpay-for-woocommerce'),
+            self::WEBHOOK_SECRET_HEADING
+        );
 
         return '</table><details class="ohnpay-manual"' . (Credentials::has($mode) ? ' open' : '') . '><summary>' . esc_html($summary) . '</summary>'
-            . '<p>' . esc_html__('Only if you cannot use the connect button. Copy the keys from the OhnPay dashboard, under API keys. The webhook secret is the one on that same page, not the secret of a webhook endpoint.', 'ohnpay-for-woocommerce') . '</p>'
+            . '<p>' . esc_html($about) . '</p>'
             . '<table class="form-table">' . $rows . '</table></details><table class="form-table">';
     }
 
